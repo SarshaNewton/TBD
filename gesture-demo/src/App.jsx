@@ -23,11 +23,11 @@ export default function App() {
       if (video.readyState >= 2 && video.currentTime !== lastTime) {
         lastTime = video.currentTime
         const result = tracker.detectForVideo(video, performance.now())
-        // MediaPipe 用编号 8 表示食指尖
+        // MediaPipe number 8 
         const hand = result.landmarks[0]
         if (hand) {
-         const joint = hand[7]     // 离食指尖最近的关节
-         const fingertip = hand[8] // 食指尖
+         const joint = hand[7]     // 
+         const fingertip = hand[8] // 
           setTip({
           x: fingertip.x,
           y: fingertip.y,
