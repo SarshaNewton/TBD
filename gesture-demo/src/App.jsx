@@ -7,6 +7,7 @@ export default function App() {
   const [started, setStarted] = useState(false)
   const [status, setStatus] = useState('')
   const [tip, setTip] = useState(null)
+  const [objects, setObjects] = useState([])
 
   useEffect(() => {
     if (!started) return
@@ -28,13 +29,31 @@ export default function App() {
 
         const now = performance.now()
 
+        // Object detection
         if (now - lastDetection >= 100) {
-          const objects = objectDetector.detectForVideo(video, now)
+          const result = objectDetector.detectForVideo(video, now)
 
-          console.log(objects.detections)
+          console.log(result.detections)
+
+          setObjects(
+            result.detections.map(detection => {
+              const box = detection.boundingBox
+              const category = detection.categories[0]
+
+              return {
+                name: category.categoryName,
+                confidence: category.score,
+                x: box.originX / video.videoWidth,
+                y: box.originY / video.videoHeight,
+                width: box.width / video.videoWidth,
+                height: box.height / video.videoHeight,
+              }
+            })
+          )
 
           lastDetection = now
         }
+
 
         const result = tracker.detectForVideo(video, performance.now())
         // MediaPipe number 8 
@@ -125,6 +144,31 @@ export default function App() {
           playsInline
           style={{ display: 'block', width: '100%' }}
         />
+        {started && objects.map((object, index) => (
+          <div
+            key={index}
+            style={{
+              position: 'absolute',
+              left: `${object.x * 100}%`,
+              top: `${object.y * 100}%`,
+              width: `${object.width * 100}%`,
+              height: `${object.height * 100}%`,
+              border: '2px solid cyan',
+              boxSizing: 'border-box',
+              pointerEvents: 'none',
+            }}
+          >
+            <span style={{
+              background: 'cyan',
+              color: 'black',
+              padding: '2px 6px',
+              fontSize: 14,
+            }}>
+              {object.name} {Math.round(object.confidence * 100)}%
+            </span>
+          </div>
+        ))}
+
         {started && tip && (
           <svg
             viewBox="0 0 1 1"
