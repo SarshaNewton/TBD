@@ -190,21 +190,7 @@ export default function App() {
               strokeWidth="4"
               vectorEffect="non-scaling-stroke"
             />
-            <rect
-              x="0.65"
-              y="0.25"
-              width="0.25"
-              height="0.30"
-              fill="none"
-              stroke={
-                tip.endX >= 0.65 && tip.endX <= 0.90 &&
-                tip.endY >= 0.25 && tip.endY <= 0.55
-                  ? 'lime'
-                  : 'white'
-              }
-              strokeWidth="4"
-              vectorEffect="non-scaling-stroke"
-            />
+            
           </svg>
         )}
         {started && tip && (
