@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { createHandTracker } from './handTracker.js'
+import { createObjectDetector } from './objectDetector.js'
 
 export default function App() {
   const videoRef = useRef(null)
@@ -13,7 +14,9 @@ export default function App() {
     const video = videoRef.current
     let stream
     let tracker
+    let objectDetector
     let frameId
+    let lastDetection = -Infinity
     let stopped = false
     let lastTime = -1
 
@@ -22,6 +25,17 @@ export default function App() {
 
       if (video.readyState >= 2 && video.currentTime !== lastTime) {
         lastTime = video.currentTime
+
+        const now = performance.now()
+
+        if (now - lastDetection >= 100) {
+          const objects = objectDetector.detectForVideo(video, now)
+
+          console.log(objects.detections)
+
+          lastDetection = now
+        }
+
         const result = tracker.detectForVideo(video, performance.now())
         // MediaPipe number 8 
         const hand = result.landmarks[0]
@@ -65,6 +79,15 @@ export default function App() {
           return
         }
 
+        setStatus('Loading object detector…')
+
+        objectDetector = await createObjectDetector()
+
+        if (stopped) {
+          objectDetector.close()
+          return
+        }
+
         setStatus('Show your hand')
         detect()
       } catch (error) {
@@ -82,6 +105,7 @@ export default function App() {
       cancelAnimationFrame(frameId)
       stream?.getTracks().forEach(track => track.stop())
       tracker?.close()
+      objectDetector?.close()
       video.srcObject = null
     }
   }, [started])
