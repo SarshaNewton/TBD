@@ -2,6 +2,52 @@ import { useEffect, useRef, useState } from 'react'
 import { createHandTracker } from './handTracker.js'
 import { createObjectDetector } from './objectDetector.js'
 
+// Return the first point where the pointing line touches the box,
+// measured from 0 (fingertip) to 1 (end of the line).
+// Return Infinity if the line misses the box.
+function pointingEntry(tip, box) {
+  let entry = 0
+  let exit = 1
+
+  const axes = [
+    [tip.x, tip.endX - tip.x, box.x, box.x + box.width],
+    [tip.y, tip.endY - tip.y, box.y, box.y + box.height],
+  ]
+
+  for (const [start, delta, min, max] of axes) {
+    if (delta === 0) {
+      if (start < min || start > max) return Infinity
+      continue
+    }
+
+    const a = (min - start) / delta
+    const b = (max - start) / delta
+    entry = Math.max(entry, Math.min(a, b))
+    exit = Math.min(exit, Math.max(a, b))
+
+    if (entry > exit) return Infinity
+  }
+
+  return entry
+}
+
+// Find the first object the pointing line touches, starting at the fingertip.
+function pointedObject(tip, objects) {
+  if (!tip) return null
+
+  let nearest = null
+  let firstEntry = Infinity
+
+  for (const object of objects) {
+    const entry = pointingEntry(tip, object)
+    if (entry < firstEntry) {
+      nearest = object
+      firstEntry = entry
+    }
+  }
+
+  return nearest
+}
 export default function App() {
   const videoRef = useRef(null)
   const [started, setStarted] = useState(false)
@@ -36,7 +82,9 @@ export default function App() {
           console.log(result.detections)
 
           setObjects(
-            result.detections.map(detection => {
+              result.detections
+              .filter(detection => detection.categories[0]?.categoryName !== 'person')
+              .map(detection => {
               const box = detection.boundingBox
               const category = detection.categories[0]
 
@@ -129,6 +177,7 @@ export default function App() {
     }
   }, [started])
 
+  const target = pointedObject(tip, objects)
   return (
     <main>
       <h1>Gesture Demo</h1>
@@ -153,13 +202,14 @@ export default function App() {
               top: `${object.y * 100}%`,
               width: `${object.width * 100}%`,
               height: `${object.height * 100}%`,
-              border: '2px solid cyan',
+              border: '2px solid',
+              borderColor: object === target ? 'yellow' : 'cyan',
               boxSizing: 'border-box',
               pointerEvents: 'none',
             }}
           >
             <span style={{
-              background: 'cyan',
+              background: object === target ? 'yellow' : 'cyan',
               color: 'black',
               padding: '2px 6px',
               fontSize: 14,
