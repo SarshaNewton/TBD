@@ -6,6 +6,7 @@ export async function createHandTracker() {
   return HandLandmarker.createFromOptions(vision, {
     baseOptions: {
       modelAssetPath: '/hand_landmarker.task',
+      delegate: 'GPU',
     },
     runningMode: 'VIDEO',
     numHands: 1,
