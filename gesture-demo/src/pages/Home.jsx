@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 
 import cameraImg from '../assets/camera.png';
 import ribbonImg from '../assets/ribbon.png'

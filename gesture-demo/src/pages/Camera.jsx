@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import { useNavigate } from "react-router";
+
 import { createHandTracker } from './handTracker.js'
 import { createObjectDetector } from './objectDetector.js'
 
@@ -62,6 +64,16 @@ export default function App() {
   const objectsRef = useRef([])
   const lockRef = useRef(null)
   const smoothRef = useRef(null)
+
+  // Navigation
+  const nav = useNavigate()
+
+  useEffect(() => {
+    if (!selectedObject) return;
+
+    return nav('/wordmap', {state : {name: selectedObject.name}});
+  }, [selectedObject]);
+  
 
   useEffect(() => {
     if (!started) return
@@ -352,12 +364,12 @@ export default function App() {
     </p>
 
       <div style={{ position: 'relative', width: '100%', maxWidth: 640 }}>
-        <video
+        {!selectedObject &&<video
           ref={videoRef}
           muted
           playsInline
           style={{ display: 'block', width: '100%' }}
-        />
+        />}
       
           {started && displayObjects.map((object, index) => (
         <div
