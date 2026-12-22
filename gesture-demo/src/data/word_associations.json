@@ -1,0 +1,22 @@
+{
+    "en": {    
+        "chair": ["sit", "comfortable", "relax"],
+        "table": ["meal", "study", "wood"],
+        "bottle": ["pill", "plastic", "open"],
+        "cup": ["drink", "coffee", "water"],
+        "cell phone": ["call", "text", "camera"],
+        "keyboard": ["type", "words", "laptop"],
+        "spoon": ["scoop", "soup", "bowl"],
+        "fork": ["silver", "eat", "plate"]
+    },
+    "es": {    
+        "chair": ["sit", "comfortable", "relax"],
+        "table": ["meal", "study", "wood"],
+        "bottle": ["pill", "plastic", "open"],
+        "cup": ["drink", "coffee", "water"],
+        "el teléfono celular": ["llamar", "enviar mensajes de texto", "la cámara"],
+        "keyboard": ["type", "words", "laptop"],
+        "spoon": ["scoop", "soup", "bowl"],
+        "fork": ["silver", "eat", "plate"]
+    }
+}
