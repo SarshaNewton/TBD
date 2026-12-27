@@ -2,7 +2,7 @@ import { useEffect, useState, useCallback,useMemo } from 'react';
 import React from 'react';
 import ReactDOM from 'react-dom';
 import {useLocation} from 'react-router';
-import word_associations from '../data/word_associations.json';
+import word_associations from '../data/wordAssociations.json';
 import translations from '../data/translations.json'
 import {
   ReactFlow,
@@ -15,7 +15,7 @@ import {
 
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
-import './styles/WordMapPage.css'
+import '../styles/WordMapPage.css'
 
 
 
