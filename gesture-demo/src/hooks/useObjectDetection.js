@@ -41,9 +41,8 @@ export function useObjectDetection(videoRef, isActive) {
                 }
 
                 setIsLoading(false);
-
-                console.log('Object detector initialized');
                 detectObjects();
+                
             } catch (error) {
                 if (!cancelled) {
                     setError(error.message);

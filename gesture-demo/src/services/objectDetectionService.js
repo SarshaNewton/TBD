@@ -14,7 +14,7 @@ export async function createObjectDetector() {
 }
 
 export function normalizeDetections(detections, video){
-    return detections.filter(detection => detection.categories[0] && detection.boundingBox)
+    return detections.filter(detection => detection.categories[0] && detection.boundingBox && detection.categories[0].categoryName != 'person')
         .map(detection => {
             const box = detection.boundingBox;
             const category = detection.categories[0];

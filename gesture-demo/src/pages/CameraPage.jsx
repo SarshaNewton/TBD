@@ -1,13 +1,38 @@
+import {useNavigate} from "react-router";
+import {useEffect, useCallback} from "react";
+
 import {useCamera} from "../hooks/useCamera";
+import {useGestures} from '../hooks/useGestures'
+import {useHandTracking} from "../hooks/useHandTracking";
 import {useObjectDetection} from "../hooks/useObjectDetection";
 
 import CameraFeed from "../components/CameraFeed";
+import PointingOverlay from "../components/PointingOverlay";
 import ObjectOverlay from "../components/ObjectOverlay";
 import "../styles/CameraPage.css";
 
 export default function CameraPage() {
+    const navigate = useNavigate()
     const{ videoRef, isActive, setIsActive, error: cameraError } = useCamera();
-    const{ objects, error: detectionError, isLoading } = useObjectDetection(videoRef, isActive);
+    const{ objects, error: detectionError, isLoading: detectionLoading } = useObjectDetection(videoRef, isActive);
+    const{ handLandmarks, isLoading: handLoading, error: handError } = useHandTracking(videoRef, isActive);
+    const{ pointingRay, targetObject, selectedObject } = useGestures(handLandmarks, objects, videoRef);
+
+    const handleObjectSelection = useCallback((object) => {
+        if (!object) return
+
+        navigate('/wordmap', {
+            state: {
+                name: object.name
+            }
+        })
+    }, [navigate])
+
+    useEffect(() => {
+        if (selectedObject) {
+            handleObjectSelection(selectedObject)
+        }
+    }, [selectedObject, handleObjectSelection])
 
     return (
         <main>
@@ -18,12 +43,30 @@ export default function CameraPage() {
 
             {cameraError && <p>{cameraError}</p>}
 
-            {isLoading && <p>Loading object detector...</p>}
+            {detectionLoading && <p>Loading object detection...</p>}
             {detectionError && <p>{detectionError}</p>}
+
+            {handLoading && <p>Loading hand tracker...</p>}
+            {handError && <p>{handError}</p>}
+
+            <p>Target: {targetObject?.name ?? 'None'}</p>
+            <p>Selected: {selectedObject?.name ?? 'None'}</p>
 
             <div className="camera-container">
                 <CameraFeed videoRef={videoRef} />
-                <ObjectOverlay objects={objects} />
+
+                <ObjectOverlay 
+                    objects = {objects} 
+                    targetObject = {targetObject}
+                    onSelect = {handleObjectSelection}
+                />
+
+                {!selectedObject && (
+                    <PointingOverlay
+                        ray={pointingRay}
+                        target={targetObject}
+                    />
+                )}
             </div>
             
             <ul>
