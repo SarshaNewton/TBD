@@ -12,3 +12,21 @@ export async function createObjectDetector() {
     maxResults: 10,
   })
 }
+
+export function normalizeDetections(detections, video){
+    return detections.filter(detection => detection.categories[0] && detection.boundingBox)
+        .map(detection => {
+            const box = detection.boundingBox;
+            const category = detection.categories[0];
+
+            return {
+                name: category.categoryName,
+                confidence: category.score,
+                x: box.originX / video.videoWidth,
+                y: box.originY / video.videoHeight,
+                width: box.width / video.videoWidth,
+                height: box.height / video.videoHeight,
+            }
+        }
+    )
+}

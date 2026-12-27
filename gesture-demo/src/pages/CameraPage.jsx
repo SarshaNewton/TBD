@@ -1,8 +1,13 @@
 import {useCamera} from "../hooks/useCamera";
+import {useObjectDetection} from "../hooks/useObjectDetection";
+
 import CameraFeed from "../components/CameraFeed";
+import ObjectOverlay from "../components/ObjectOverlay";
+import "../styles/CameraPage.css";
 
 export default function CameraPage() {
-    const{ videoRef, isActive, setIsActive, error } = useCamera();
+    const{ videoRef, isActive, setIsActive, error: cameraError } = useCamera();
+    const{ objects, error: detectionError, isLoading } = useObjectDetection(videoRef, isActive);
 
     return (
         <main>
@@ -11,9 +16,23 @@ export default function CameraPage() {
                 {isActive ? 'Stop Camera' : 'Start Camera'}
             </button>
 
-            {error && <p>{error}</p>}
+            {cameraError && <p>{cameraError}</p>}
 
-            <CameraFeed videoRef={videoRef} />
+            {isLoading && <p>Loading object detector...</p>}
+            {detectionError && <p>{detectionError}</p>}
+
+            <div className="camera-container">
+                <CameraFeed videoRef={videoRef} />
+                <ObjectOverlay objects={objects} />
+            </div>
+            
+            <ul>
+                {objects.map((object, index) => (
+                    <li key={index}>
+                        {object.name}
+                    </li>
+                ))}
+            </ul>
         </main>
     )
 }
