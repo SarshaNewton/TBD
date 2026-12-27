@@ -1,8 +1,8 @@
 import { BrowserRouter,Routes,Route,  } from 'react-router';
-import Vocab from './pages/Vocab';
-import Home from './pages/Home';
-import  Camera from './pages/Camera'
-import WordMap from './pages/WordMap';
+import Vocab from './pages/VocabPage';
+import Home from './pages/HomePage';
+import Camera from './pages/CameraPage'
+import WordMap from './pages/WordMapPage';
 
 function App() {
     return (

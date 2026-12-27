@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useNavigate } from "react-router";
 
-import cameraImg from '../assets/camera.png';
-import ribbonImg from '../assets/ribbon.png'
+import cameraImg from '../assets/icons/camera.png';
+import ribbonImg from '../assets/icons/ribbon.png';
 
 
 const Home = () => {

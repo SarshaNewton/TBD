@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from "react-router";
 
-import { createHandTracker } from './handTracker.js'
-import { createObjectDetector } from './objectDetector.js'
+import { createHandTracker } from '../services/handTrackingService.js'
+import { createObjectDetector } from '../services/objectDetectionService.js'
 
 // Return the first point where the pointing line touches the box,
 // measured from 0 (fingertip) to 1 (end of the line).

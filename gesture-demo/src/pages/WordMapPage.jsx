@@ -1,6 +1,3 @@
-
-
-
 import { useEffect, useState, useCallback,useMemo } from 'react';
 import React from 'react';
 import ReactDOM from 'react-dom';
@@ -18,7 +15,7 @@ import {
 
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
-import './wordmap.css'
+import './styles/WordMapPage.css'
 
 
 
