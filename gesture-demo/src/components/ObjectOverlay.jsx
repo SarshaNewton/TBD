@@ -1,4 +1,4 @@
-export default function ObjectOverlay({ objects, targetObject, onSelect }) {
+export default function ObjectOverlay({ objects, targetObject, onSelect, translation }) {
     return (
         <div className="object-overlay">
             {objects.map((object, index) => (
@@ -18,7 +18,13 @@ export default function ObjectOverlay({ objects, targetObject, onSelect }) {
                         height: `${object.height * 100}%`
                     }}
                 >
-                    {object.name}
+                    <span>
+                        {object.name}
+
+                        {object === targetObject && translation && (
+                            <strong> · {translation}</strong>
+                        )}
+                    </span>
                 </div>
             ))}
         </div>

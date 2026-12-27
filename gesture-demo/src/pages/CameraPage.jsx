@@ -2,13 +2,17 @@ import {useNavigate} from "react-router";
 import {useEffect, useCallback} from "react";
 
 import {useCamera} from "../hooks/useCamera";
-import {useGestures} from '../hooks/useGestures'
+import {useGestures} from "../hooks/useGestures";
+import { useTranslation } from "../hooks/useTranslation";
 import {useHandTracking} from "../hooks/useHandTracking";
 import {useObjectDetection} from "../hooks/useObjectDetection";
 
 import CameraFeed from "../components/CameraFeed";
 import PointingOverlay from "../components/PointingOverlay";
 import ObjectOverlay from "../components/ObjectOverlay";
+
+import {translateText} from "../services/translationService";
+
 import "../styles/CameraPage.css";
 
 export default function CameraPage() {
@@ -17,6 +21,7 @@ export default function CameraPage() {
     const{ objects, error: detectionError, isLoading: detectionLoading } = useObjectDetection(videoRef, isActive);
     const{ handLandmarks, isLoading: handLoading, error: handError } = useHandTracking(videoRef, isActive);
     const{ pointingRay, targetObject, selectedObject } = useGestures(handLandmarks, objects, videoRef);
+    const { translation, isLoading: translationLoading, error: translationError } = useTranslation(targetObject?.name);
 
     const handleObjectSelection = useCallback((object) => {
         if (!object) return
@@ -58,6 +63,7 @@ export default function CameraPage() {
                 <ObjectOverlay 
                     objects = {objects} 
                     targetObject = {targetObject}
+                    translation={translation}
                     onSelect = {handleObjectSelection}
                 />
 
