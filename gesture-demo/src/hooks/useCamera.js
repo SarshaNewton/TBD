@@ -15,8 +15,14 @@ export function useCamera() {
         async function startCamera() {
             try {
                 setError(null);
-                stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
-                
+                stream = await navigator.mediaDevices.getUserMedia({
+                    video: {
+                        facingMode: { ideal: 'environment' },
+                        width: { ideal: 640 },
+                        height: { ideal: 480 }
+                    },
+                    audio: false
+                });
                 if(cancelled) {
                     stream.getTracks().forEach(track => track.stop());
                     return;

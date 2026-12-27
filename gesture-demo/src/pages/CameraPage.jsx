@@ -1,5 +1,5 @@
 import {useNavigate} from "react-router";
-import {useEffect, useCallback} from "react";
+import {useEffect, useCallback, useState} from "react";
 
 import {useCamera} from "../hooks/useCamera";
 import {useGestures} from "../hooks/useGestures";
@@ -17,6 +17,7 @@ import "../styles/CameraPage.css";
 
 export default function CameraPage() {
     const navigate = useNavigate()
+    const [confirmedObject, setConfirmedObject] = useState(null)
     const{ videoRef, isActive, setIsActive, error: cameraError } = useCamera();
     const{ objects, error: detectionError, isLoading: detectionLoading } = useObjectDetection(videoRef, isActive);
     const{ handLandmarks, isLoading: handLoading, error: handError } = useHandTracking(videoRef, isActive);
@@ -34,10 +35,20 @@ export default function CameraPage() {
     }, [navigate])
 
     useEffect(() => {
-        if (selectedObject) {
-            handleObjectSelection(selectedObject)
+        if (selectedObject && !confirmedObject) {
+            setConfirmedObject(selectedObject)
         }
-    }, [selectedObject, handleObjectSelection])
+    }, [selectedObject, confirmedObject])
+
+    useEffect(() => {
+        if (!confirmedObject) return
+
+        const timer = setTimeout(() => {
+            handleObjectSelection(confirmedObject)
+        }, 800)
+
+        return () => clearTimeout(timer)
+    }, [confirmedObject, handleObjectSelection])
 
     return (
         <main>
@@ -58,16 +69,18 @@ export default function CameraPage() {
             <p>Selected: {selectedObject?.name ?? 'None'}</p>
 
             <div className="camera-container">
+
                 <CameraFeed videoRef={videoRef} />
 
-                <ObjectOverlay 
-                    objects = {objects} 
-                    targetObject = {targetObject}
+                <ObjectOverlay
+                    objects={objects}
+                    targetObject={targetObject}
+                    selectedObject={confirmedObject}
                     translation={translation}
-                    onSelect = {handleObjectSelection}
+                    onSelect={handleObjectSelection}
                 />
 
-                {!selectedObject && (
+                {!confirmedObject && (
                     <PointingOverlay
                         ray={pointingRay}
                         target={targetObject}
