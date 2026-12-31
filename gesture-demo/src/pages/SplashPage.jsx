@@ -1,4 +1,4 @@
-import './Splash.css';
+import '../styles/SplashPage.css';
 
 const Splash = () => (
     <div className="splash">

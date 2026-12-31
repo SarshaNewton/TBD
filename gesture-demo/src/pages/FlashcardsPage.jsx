@@ -5,7 +5,7 @@ import { Photo } from '../components/Photo';
 import PlayButton from '../components/PlayButton';
 import ScreenNav from '../components/ScreenNav';
 import { useStudy } from '../state/study';
-import './Flashcards.css';
+import '../styles/FlashcardsPage.css';
 
 const Flashcards = () => {
     const [index, setIndex] = useState(0);

@@ -1,16 +1,16 @@
 import { useState } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router';
 import StudyProvider from './state/StudyProvider';
-import Splash from './pages/Splash';
-import Home from './pages/Home';
-import Camera from './pages/Camera';
-import Answer from './pages/Answer';
-import WordMap from './pages/WordMap';
-import Vocab from './pages/Vocab';
-import Practice from './pages/Practice';
-import Flashcards from './pages/Flashcards';
-import WordsInContext from './pages/WordsInContext';
-import Profile from './pages/Profile';
+import Splash from './pages/SplashPage';
+import Home from './pages/HomePage';
+import Camera from './pages/CameraPage';
+import Answer from './pages/AnswerPage';
+import WordMap from './pages/WordMapPage';
+import Vocab from './pages/VocabPage';
+import Practice from './pages/PracticePage';
+import Flashcards from './pages/FlashcardsPage';
+import WordsInContext from './pages/WordsInContextPage';
+import Profile from './pages/ProfilePage';
 
 function App() {
     // Only when the app is opened on the home screen; it fades out by itself

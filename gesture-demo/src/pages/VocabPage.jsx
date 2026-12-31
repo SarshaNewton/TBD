@@ -6,7 +6,7 @@ import PlayButton from '../components/PlayButton';
 import ScreenNav from '../components/ScreenNav';
 import { useStudy } from '../state/study';
 import searchIcon from '../assets/icons/search.svg';
-import './Vocab.css';
+import '../styles/VocabPage.css';
 
 const filters = [
     { label: 'All', kind: null },

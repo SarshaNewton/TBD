@@ -6,7 +6,7 @@ import flashcardsIcon from '../assets/icons/flashcards.svg';
 import contextIcon from '../assets/icons/context.svg';
 import listenIcon from '../assets/icons/listen.svg';
 import wordMapIcon from '../assets/icons/word-map.svg';
-import './Practice.css';
+import '../styles/PracticePage.css';
 
 const modes = [
     { icon: flashcardsIcon, title: 'Flashcards', text: 'Flip through your words with their photos', to: '/practice/flashcards' },

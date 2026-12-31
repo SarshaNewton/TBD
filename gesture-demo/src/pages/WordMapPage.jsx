@@ -19,7 +19,7 @@ import saveIcon from '../assets/icons/save.svg';
 import savedIcon from '../assets/icons/saved.svg';
 import ringOuter from '../assets/icons/speaking-ring-outer.svg';
 import ringInner from '../assets/icons/speaking-ring-inner.svg';
-import './WordMap.css';
+import '../styles/WordMapPage.css';
 
 ////// Start Customized Node Types for React Flow
 // The lines run from center to center and disappear behind the words

@@ -1,4 +1,4 @@
-import associations from './word_associations.json';
+import associations from './wordAssociations.json';
 import translations from './translations.json';
 import verbPhrases from './verb_phrases.json';
 

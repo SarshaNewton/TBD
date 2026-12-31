@@ -10,7 +10,7 @@ import ring3 from '../assets/icons/ring3.svg';
 import speakerIcon from '../assets/icons/speaker-large.svg';
 import replayIcon from '../assets/icons/replay.svg';
 import micIcon from '../assets/icons/mic-outline.svg';
-import './Answer.css';
+import '../styles/AnswerPage.css';
 
 const bars = [10, 18, 28, 16, 34, 24, 40, 22, 30, 14, 26, 38, 20, 32, 12, 24, 36, 18, 28, 10, 16, 22, 12, 8];
 const playedBars = 14;

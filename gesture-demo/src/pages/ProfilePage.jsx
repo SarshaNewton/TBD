@@ -1,7 +1,7 @@
 import LanguageCard from '../components/LanguageCard';
 import ScreenNav from '../components/ScreenNav';
 import { useStudy } from '../state/study';
-import './Profile.css';
+import '../styles/ProfilePage.css';
 
 const Segmented = ({ label, options, value, onChange }) => (
     <div className="segmented text-15 semibold" role="group" aria-label={label}>

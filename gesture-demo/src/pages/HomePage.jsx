@@ -3,7 +3,7 @@ import { useNavigate } from "react-router";
 import LanguageCard from '../components/LanguageCard';
 import ScreenNav from '../components/ScreenNav';
 import cameraIcon from '../assets/icons/camera.svg';
-import './Home.css';
+import '../styles/HomePage.css';
 
 const Home = () => {
 

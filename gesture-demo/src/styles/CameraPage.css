@@ -98,7 +98,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .camera__dots i {
+  .camera__dots i,
+  .detection--pinched {
     animation: none;
   }
 }
@@ -131,6 +132,15 @@
 
 .detection--pinched {
   border-color: var(--color-brand);
+  background: #8600441f;
+  box-shadow: 0 0 0 1.5px #fff;
+  animation: selection-pop 0.3s ease-out;
+}
+
+@keyframes selection-pop {
+  45% {
+    transform: scale(0.96);
+  }
 }
 
 .detection__label {
@@ -185,10 +195,6 @@
   background: radial-gradient(circle, #fff 7.5px, #ffffff40 8.5px);
   transform: translate(-50%, -50%);
   pointer-events: none;
-}
-
-.fingertip--pinched {
-  border: 5px solid var(--color-brand);
 }
 
 /* Tapped point */

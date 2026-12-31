@@ -6,7 +6,7 @@ import ScreenNav from '../components/ScreenNav';
 import { vocabulary } from '../data/vocabulary';
 import speakerSmall from '../assets/icons/speaker-16.svg';
 import speakerWhite from '../assets/icons/speaker-white-22.svg';
-import './WordsInContext.css';
+import '../styles/WordsInContextPage.css';
 
 // Example content from the Figma design, which only covers "la silla"
 const item = vocabulary[0];
