@@ -1,0 +1,163 @@
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 84px var(--screen-padding) var(--screen-padding);
+  text-align: left;
+}
+
+.home button {
+  font-family: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.home button:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 4px;
+}
+
+.home__title {
+  margin: 0;
+  font: 700 var(--type-title) var(--font);
+  letter-spacing: var(--tracking-title);
+}
+
+/* Camera. Sizes are the Figma values at 932px high and shrink on shorter screens. */
+.camera-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: clamp(16px, 6.87svh, 64px) 0 clamp(12px, 4.3svh, 40px);
+  font: 700 var(--type-heading) var(--font);
+  letter-spacing: var(--tracking-heading);
+}
+
+.camera-button {
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: clamp(148px, 22.75svh, 212px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid #ffffffe6;
+  border-radius: 50%;
+  background: #ffffff59;
+  overflow: hidden;
+}
+
+.camera-button__inner {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 83.81%; /* 176 of 210 */
+  aspect-ratio: 1;
+  border: 1.5px solid #fff;
+  border-radius: 50%;
+  background: #ffffff73;
+  box-shadow: inset 0 2px 6px #ffffffe6;
+}
+
+/* The drop shadow (0 12px 32px). In Figma it shows through the translucent disc,
+   which box-shadow never does, so it is a blurred disc behind it. */
+.camera-button__inner::before {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  z-index: -1;
+  border-radius: 50%;
+  background: #00000014;
+  filter: blur(16px);
+  transform: translateY(12px);
+}
+
+.camera-button__inner img {
+  display: block;
+  width: 46.24%; /* 80 of 173 */
+  height: auto;
+  transform: translateY(-2.5%);
+}
+
+.camera-button:active .camera-button__inner {
+  background: var(--color-divider);
+}
+
+/* Vocabulary book */
+.home .book {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 136px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.home .book:active {
+  opacity: 0.75;
+}
+
+.book__page,
+.book__cover {
+  position: absolute;
+  height: 120px;
+  border-radius: var(--radius-book);
+}
+
+.book__page {
+  border: 1px solid var(--color-divider);
+}
+
+.book__page--back {
+  inset: 14px 15px auto;
+  background: var(--color-surface);
+}
+
+.book__page--front {
+  inset: 7px 9px auto;
+  background: var(--color-page);
+}
+
+.book__cover {
+  inset: 0 5px auto;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-right: 20px;
+  overflow: hidden;
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+  box-shadow: 0 6px 16px #0000001f;
+}
+
+.book__spine {
+  flex: none;
+  align-self: stretch;
+  width: 22px;
+  background: var(--color-brand-dark);
+}
+
+.book__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.book__label {
+  font: var(--weight-semibold) var(--type-caption) var(--font);
+  color: var(--color-on-brand-label);
+}
+
+.book__title {
+  font: 700 var(--type-heading) var(--font);
+  letter-spacing: var(--tracking-heading);
+}
+
+.book__chevron {
+  font: 400 var(--type-title) var(--font);
+  color: var(--color-on-brand-muted);
+}

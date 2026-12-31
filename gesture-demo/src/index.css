@@ -1,53 +1,65 @@
+/* Design tokens, taken from Figma (TBD, Page 2). */
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  /* Colors */
+  --color-bg: #f2f2f7;
+  --color-surface: #fff;
+  --color-page: #fafafa;
+  --color-text: #1a1a1a;
+  --color-text-secondary: #6e6e73;
+  --color-chevron: #c7c7cc;
+  --color-divider: #e5e5ea;
+  --color-brand: #603;
+  --color-brand-dark: #4a0025;
+  --color-on-brand: #fff;
+  --color-on-brand-label: #ffffffbf;
+  --color-on-brand-muted: #ffffffcc;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  /* Round glass buttons */
+  --glass-bg: #ffffff73;
+  --glass-shadow: inset 0 0 0 1px #ffffff80, 0 2px 10px #0000000d;
+  --glass-blur: blur(12px) saturate(1.4);
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
+  /* Type: font-size / line-height */
+  --type-title: 30px/36px;
+  --type-heading: 22px/26px;
+  --type-body: 17px/20px;
+  --type-small: 14px/17px;
+  --type-caption: 12px/14px;
+  /* Cancels the tracking Apple's system font adds at each size, so widths match Figma. */
+  --tracking-title: -0.36px;
+  --tracking-heading: 0.29px;
+  --tracking-body: 0.44px;
+  --tracking-small: 0.17px;
+  --weight-semibold: 600; /* SF Pro Semibold; Figma calls it 590 */
+  --font: -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Segoe UI', sans-serif;
+
+  --color-brand-tint: #f6e8ee;
+  --color-field: #e3e3e8;
+  --color-danger: #c0392b;
+
+  /* Sizes */
+  --screen-max-width: 480px;
+  --screen-padding: 24px;
+  --radius-card: 20px;
+  --radius-book: 18px;
+
+  /* Always light. "only" also stops browsers from darkening the page themselves. */
+  color-scheme: only light;
+
+  font: 16px/1.45 var(--font);
+  color: var(--color-text);
+  background: var(--color-bg);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 body {
@@ -55,57 +67,116 @@ body {
 }
 
 #root {
-  width: 1126px;
-  max-width: 100%;
+  position: relative;
+  max-width: var(--screen-max-width);
   margin: 0 auto;
   text-align: center;
-  border-inline: 1px solid var(--border);
   min-height: 100svh;
   display: flex;
   flex-direction: column;
-  box-sizing: border-box;
 }
 
 h1,
 h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+  color: var(--color-text);
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
 p {
   margin: 0;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  text-align: inherit;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+button:enabled {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:enabled:active {
+  opacity: 0.75;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+/* Text sizes from Figma. Letter spacing cancels the tracking of Apple's system font. */
+.text-12 { font-size: 12px; line-height: 14px; letter-spacing: 0; }
+.text-13 { font-size: 13px; line-height: 16px; letter-spacing: 0.08px; }
+.text-14 { font-size: 14px; line-height: 17px; letter-spacing: 0.17px; }
+.text-15 { font-size: 15px; line-height: 18px; letter-spacing: 0.24px; }
+.text-16 { font-size: 16px; line-height: 19px; letter-spacing: 0.32px; }
+.text-17 { font-size: 17px; line-height: 20px; letter-spacing: 0.44px; }
+.text-18 { font-size: 18px; line-height: 21px; letter-spacing: 0.44px; }
+.text-19 { font-size: 19px; line-height: 23px; letter-spacing: 0.45px; }
+.text-20 { font-size: 20px; line-height: 24px; letter-spacing: 0.45px; }
+.text-22 { font-size: 22px; line-height: 26px; letter-spacing: 0.29px; }
+.text-24 { font-size: 24px; line-height: 29px; letter-spacing: -0.07px; }
+.text-28 { font-size: 28px; line-height: 33px; letter-spacing: -0.38px; }
+.text-30 { font-size: 30px; line-height: 36px; letter-spacing: -0.36px; }
+.text-34 { font-size: 34px; line-height: 41px; letter-spacing: -0.4px; }
+.text-36 { font-size: 36px; line-height: 43px; letter-spacing: -0.37px; }
+.text-38 { font-size: 38px; line-height: 45px; letter-spacing: -0.37px; }
+
+.medium { font-weight: 500; }
+.semibold { font-weight: var(--weight-semibold); }
+.bold { font-weight: 700; }
+.muted { color: var(--color-text-secondary); }
+.brand { color: var(--color-brand); }
+
+/* A scrolling screen with a title, cards and an optional button at the bottom */
+.page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 92px var(--screen-padding) var(--screen-padding);
+  text-align: left;
+}
+
+.page h1,
+.page h2 {
+  margin: 0;
+}
+
+.section-label {
+  font-weight: var(--weight-semibold);
+  font-size: 13px;
+  line-height: 16px;
+  letter-spacing: 0.6px;
+  color: var(--color-text-secondary);
+}
+
+.card {
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.pill {
+  border-radius: 999px;
+}
+
+.primary-button {
+  border-radius: 999px;
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+  text-align: center;
+}
+
+/* A screen that fills the phone and does not scroll */
+.fullscreen {
+  position: relative;
+  flex: 1;
+  height: 100svh;
+  overflow: hidden;
+  text-align: left;
 }

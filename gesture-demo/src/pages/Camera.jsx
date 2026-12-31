@@ -3,6 +3,15 @@ import { useNavigate } from "react-router";
 
 import { createHandTracker } from './handTracker.js'
 import { createObjectDetector } from './objectDetector.js'
+import QuestionSheet from '../components/QuestionSheet'
+import ScreenNav from '../components/ScreenNav'
+import { useStudy } from '../state/study'
+import targetIcon from '../assets/icons/target.svg'
+import focusGuide from '../assets/icons/focus-guide.svg'
+import rippleOuter from '../assets/icons/ripple-outer.svg'
+import rippleInner from '../assets/icons/ripple-inner.svg'
+import tapPointIcon from '../assets/icons/tap-point.svg'
+import './Camera.css'
 
 // Return the first point where the pointing line touches the box,
 // measured from 0 (fingertip) to 1 (end of the line).
@@ -50,14 +59,51 @@ function pointedObject(tip, objects) {
 
   return nearest
 }
+
+// Return the smallest object under a tapped point.
+function tappedObject(point, objects) {
+  return objects
+    .filter(({ x, y, width, height }) =>
+      point.x >= x && point.x <= x + width &&
+      point.y >= y && point.y <= y + height
+    )
+    .sort((a, b) => a.width * a.height - b.width * b.height)[0]
+}
+
+// Clip path that covers everything except a rounded box around the object.
+function aroundObject({ x, y, width, height }) {
+  const radius = 28
+  const corners = [[x, y, 180], [x + width, y, 270], [x + width, y + height, 0], [x, y + height, 90]]
+
+  const points = corners.flatMap(([cx, cy, start], i) => {
+    const inwardX = i === 0 || i === 3 ? 1 : -1
+    const inwardY = i < 2 ? 1 : -1
+
+    return [0, 22.5, 45, 67.5, 90].map(step => {
+      const angle = (start + step) * Math.PI / 180
+      const dx = radius * (inwardX + Math.cos(angle))
+      const dy = radius * (inwardY + Math.sin(angle))
+      return `calc(${cx * 100}% + ${dx.toFixed(1)}px) calc(${cy * 100}% + ${dy.toFixed(1)}px)`
+    })
+  })
+
+  return `polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, ${points.join(', ')}, ${points[0]}, 0 0)`
+}
+
 export default function App() {
   const videoRef = useRef(null)
-  const [started, setStarted] = useState(false)
+  const [started, setStarted] = useState(true)
   const [cameraStatus, setStatus] = useState('')
   const [tip, setTip] = useState(null)
   const [objects, setObjects] = useState([])
   const [isPinching, setIsPinching] = useState(false)
   const [selectedObject, setSelectedObject] = useState(null)
+
+  // Look only: video shape, last tapped point and the object the question sheet is about
+  const [aspectRatio, setAspectRatio] = useState(3 / 4)
+  const [tapPoint, setTapPoint] = useState(null)
+  const [sheet, setSheet] = useState(null)
+  const { firstInput, outputMode } = useStudy()
 
   const pinchingRef = useRef(false)
   const hoverRef = useRef(null)
@@ -344,106 +390,98 @@ export default function App() {
       }
     : null
 
+  // Open the sheet for the object being pointed at. Detection flickers, so it
+  // stays open for a moment after the object is lost. A tapped object stays open.
+  const targetName = target?.name
+
+  useEffect(() => {
+    if (targetName) {
+      setSheet({ name: targetName, by: 'gesture' })
+      return
+    }
+
+    const timer = setTimeout(() => {
+      setSheet(current => current?.by === 'gesture' ? null : current)
+    }, 1500)
+    return () => clearTimeout(timer)
+  }, [targetName])
+
+  const focused = target ?? displayObjects.find(object => object.name === sheet?.name)
+
+  const handleTap = (event) => {
+    const frame = event.currentTarget.getBoundingClientRect()
+    const point = {
+      x: (event.clientX - frame.left) / frame.width,
+      y: (event.clientY - frame.top) / frame.height,
+    }
+    const object = tappedObject(point, objects)
+
+    setTapPoint(point)
+    setSheet(object ? { name: object.name, by: 'touch' } : null)
+  }
+
+  const askWhat = () => outputMode === 'audio'
+    ? nav('/answer', { state: sheet })
+    : nav('/wordmap', { state: { name: sheet.name } })
+
+  const ready = started && cameraStatus === 'Show your hand'
+  const looking = ready && objects.length === 0 && !sheet
+
+  const hint = !ready
+    ? cameraStatus
+    : looking
+      ? 'Looking for objects'
+      : firstInput === 'touch'
+        ? 'Tap an object to ask about it'
+        : 'Point at an object to ask about it'
+
   return (
-    <main>
-      <h1>Gesture Demo</h1>
-      {!started && (
-        <button onClick={() => setStarted(true)}>Start camera</button>
-      )}
-
-    <p>
-      {isPinching && selectedObject
-        ? `Selected: ${selectedObject.name}`
-        : isPinching
-          ? 'Pinching'
-          : hoverTarget
-            ? `Hovering: ${hoverTarget.name}`
-            : tip
-              ? 'Pointing'
-              : cameraStatus}
-    </p>
-
-      <div style={{ position: 'relative', width: '100%', maxWidth: 640 }}>
-        {!selectedObject &&<video
+    <main className="fullscreen camera">
+      {/* The frame has the shape of the video and covers the screen, so
+          positions in % of the video stay correct */}
+      <div className="camera__frame" style={{ '--ratio': aspectRatio }} onClick={handleTap}>
+        {!selectedObject && <video
           ref={videoRef}
           muted
           playsInline
-          style={{ display: 'block', width: '100%' }}
-        />}
-      
-          {started && displayObjects.map((object, index) => (
-        <div
-          key={index}
-          style={{
-            position: 'absolute',
-            left: `${object.x * 100}%`,
-            top: `${object.y * 100}%`,
-            width: `${object.width * 100}%`,
-            height: `${object.height * 100}%`,
-
-            border: object === target
-            ? isPinching
-              ? '3px solid #2DD4BF'
-              : '2px solid white'
-            : 'none',
-
-            borderRadius: 8,
-            boxSizing: 'border-box',
-            pointerEvents: 'none',
+          onResize={(event) => {
+            const { videoWidth, videoHeight } = event.currentTarget
+            if (videoWidth && videoHeight) setAspectRatio(videoWidth / videoHeight)
           }}
-        >
-          <span style={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
+        />}
 
-            background: object === target
-            ? isPinching
-              ? '#2DD4BF'
-              : 'white'
-            : 'transparent',
+        {started && focused && (
+          <div className="camera__blur" style={{ clipPath: aroundObject(focused) }} />
+        )}
 
-            color: object === target
-              ? '#222'
-              : 'white',
+        {started && displayObjects.map((object, index) => (
+          <div
+            key={index}
+            className={`detection ${object === focused ? 'detection--focused' : ''} ${object === target && isPinching ? 'detection--pinched' : ''}`}
+            style={{
+              left: `${object.x * 100}%`,
+              top: `${object.y * 100}%`,
+              width: `${object.width * 100}%`,
+              height: `${object.height * 100}%`,
+            }}
+          >
+            <span className="detection__label text-15">
+              <span className="detection__name bold">{object.name}</span>
+              {object === focused && (
+                <span className="muted">
+                  {isPinching || sheet?.by === 'touch' ? 'selected' : 'detected'}
+                </span>
+              )}
+            </span>
+          </div>
+        ))}
 
-            padding: '3px 7px',
-            borderRadius: 5,
-            fontSize: object === target ? 14 : 12,
-            fontWeight: object === target ? 600 : 400,
-
-            textShadow: object === target
-              ? 'none'
-              : '0 1px 4px rgba(0,0,0,0.9)',
-
-            whiteSpace: 'nowrap',
-          }}>
-            {object.name}
-          </span>
-        </div>
-      ))}
-
-        
-
-          {started && tip && lineEnd && !isPinching &&
-            Math.hypot(
-              lineEnd.x - tip.x,
-              lineEnd.y - tip.y
-            ) > 0.005 && (
-            
-              <svg
-              viewBox="0 0 1000 1000"
-              preserveAspectRatio="none"
-              style={{
-                position: 'absolute',
-                inset: 0,
-                width: '100%',
-                height: '100%',
-                pointerEvents: 'none',
-                overflow: 'hidden',
-                background: 'transparent',
-              }}
-            >
+        {started && tip && lineEnd && !isPinching &&
+          Math.hypot(
+            lineEnd.x - tip.x,
+            lineEnd.y - tip.y
+          ) > 0.005 && (
+            <svg className="camera__line" viewBox="0 0 1000 1000" preserveAspectRatio="none">
               <line
                 x1={tip.x * 1000}
                 y1={tip.y * 1000}
@@ -458,26 +496,45 @@ export default function App() {
               />
             </svg>
         )}
-        
+
         {started && tip && (
-        <span style={{
-          position: 'absolute',
-          left: `${tip.x * 100}%`,
-          top: `${tip.y * 100}%`,
-          transform: 'translate(-50%, -50%)',
+          <span
+            className={`fingertip ${isPinching ? 'fingertip--pinched' : ''}`}
+            style={{ left: `${tip.x * 100}%`, top: `${tip.y * 100}%` }}
+          />
+        )}
 
-          width: 12,
-          height: 12,
-          borderRadius: '50%',
-
-          background: 'rgba(255,255,255,0.35)',
-          border: '2px solid white',
-          boxShadow: '0 0 6px rgba(0,0,0,0.3)',
-
-          pointerEvents: 'none',
-        }} />
-      )}
+        {sheet?.by === 'touch' && tapPoint && (
+          <span className="tap" style={{ left: `${tapPoint.x * 100}%`, top: `${tapPoint.y * 100}%` }}>
+            <img src={rippleOuter} alt="" />
+            <img src={rippleInner} alt="" />
+            <img src={tapPointIcon} alt="" />
+          </span>
+        )}
       </div>
+
+      <div className="camera__shade" />
+      {looking && <img className="camera__guide" src={focusGuide} alt="" />}
+
+      <ScreenNav />
+
+      {hint && (
+        <p className="camera__hint text-15 semibold" role="status">
+          {ready && !looking
+            ? <img className="camera__target" src={targetIcon} alt="" />
+            : <span className="camera__dots" aria-hidden="true"><i /><i /><i /></span>}
+          {hint}
+        </p>
+      )}
+
+      {!started && (
+        <button type="button" className="camera__retry primary-button text-17 semibold"
+          onClick={() => setStarted(true)}>
+          Start camera
+        </button>
+      )}
+
+      {ready && sheet && <QuestionSheet name={sheet.name} onAskWhat={askWhat} />}
     </main>
   )
 }

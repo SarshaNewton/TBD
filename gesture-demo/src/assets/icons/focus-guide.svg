@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="240" height="240" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Focus guide">
+<path id="Vector" d="M4 44V24C4 18.6957 6.10714 13.6086 9.85786 9.85786C13.6086 6.10714 18.6957 4 24 4H44" stroke-width="4" stroke-linecap="round" stroke="white"/>
+<path id="Vector_2" d="M196 4H216C218.626 4 221.227 4.51732 223.654 5.52241C226.08 6.5275 228.285 8.00069 230.142 9.85786C231.999 11.715 233.472 13.9198 234.478 16.3463C235.483 18.7728 236 21.3736 236 24V44" stroke-width="4" stroke-linecap="round" stroke="white"/>
+<path id="Vector_3" d="M236 196V216C236 221.304 233.893 226.391 230.142 230.142C226.391 233.893 221.304 236 216 236H196" stroke-width="4" stroke-linecap="round" stroke="white"/>
+<path id="Vector_4" d="M44 236H24C21.3736 236 18.7728 235.483 16.3463 234.478C13.9198 233.472 11.715 231.999 9.85786 230.142C6.10714 226.391 4 221.304 4 216V196" stroke-width="4" stroke-linecap="round" stroke="white"/>
+<path id="Vector_5" d="M120 125C122.761 125 125 122.761 125 120C125 117.239 122.761 115 120 115C117.239 115 115 117.239 115 120C115 122.761 117.239 125 120 125Z" fill="white"/>
+</g>
+</svg>

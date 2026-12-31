@@ -1,184 +1,205 @@
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
-
-  &:hover {
-    border-color: var(--accent-border);
-  }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
+.camera {
+  background: #000;
 }
 
-.hero {
-  position: relative;
-
-  .base,
-  .framework,
-  .vite {
-    inset-inline: 0;
-    margin: 0 auto;
-  }
-
-  .base {
-    width: 170px;
-    position: relative;
-    z-index: 0;
-  }
-
-  .framework,
-  .vite {
-    position: absolute;
-  }
-
-  .framework {
-    z-index: 1;
-    top: 34px;
-    height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
-  }
-
-  .vite {
-    z-index: 0;
-    top: 107px;
-    height: 26px;
-    width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
-  }
+.camera__frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 100svh * var(--ratio)); /* the screen is 100svh high */
+  aspect-ratio: var(--ratio);
+  transform: translate(-50%, -50%);
 }
 
-#center {
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-  place-content: center;
-  place-items: center;
-  flex-grow: 1;
-
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
-  }
-}
-
-#next-steps {
-  display: flex;
-  border-top: 1px solid var(--border);
-  text-align: left;
-
-  & > div {
-    flex: 1 1 0;
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
-  }
-
-  .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
-  }
-
-  @media (max-width: 1024px) {
-    flex-direction: column;
-    text-align: center;
-  }
-}
-
-#docs {
-  border-right: 1px solid var(--border);
-
-  @media (max-width: 1024px) {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
-}
-
-#next-steps ul {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  gap: 8px;
-  margin: 32px 0 0;
-
-  .logo {
-    height: 18px;
-  }
-
-  a {
-    color: var(--text-h);
-    font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
-    display: flex;
-    padding: 6px 12px;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.3s;
-
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    margin-top: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-
-    li {
-      flex: 1 1 calc(50% - 8px);
-    }
-
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
-    }
-  }
-}
-
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-  @media (max-width: 1024px) {
-    height: 48px;
-  }
-}
-
-.ticks {
-  position: relative;
+.camera__frame video {
+  display: block;
   width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
+.camera__blur {
+  position: absolute;
+  inset: 0;
+  background: #ffffff26;
+  backdrop-filter: blur(14px);
+}
+
+.camera__shade {
+  position: absolute;
+  inset: auto 0 0;
+  height: 300px;
+  background: linear-gradient(#0000, #00000073);
+  pointer-events: none;
+}
+
+.camera__guide {
+  position: absolute;
+  top: 63.3%; /* 590 of 932 */
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.camera__hint {
+  position: absolute;
+  top: 92px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 10px 16px;
+  border: 1px solid #ffffffb3;
+  border-radius: 20px;
+  background: #ffffffbf;
+  box-shadow: 0 8px 24px #00000014;
+  backdrop-filter: blur(12px);
+  transform: translateX(-50%);
+}
+
+/* Three dots that light up one after the other while the camera is busy */
+.camera__dots {
+  display: flex;
+  gap: 4px;
+}
+
+.camera__dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-brand);
+  animation: camera-dot 1.2s ease-in-out infinite;
+}
+
+.camera__dots i:nth-child(2) {
+  opacity: 0.55;
+  animation-delay: 0.2s;
+}
+
+.camera__dots i:nth-child(3) {
+  opacity: 0.25;
+  animation-delay: 0.4s;
+}
+
+@keyframes camera-dot {
+  0%,
+  70%,
+  100% {
+    opacity: 0.25;
+    transform: none;
   }
 
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
+  30% {
+    opacity: 1;
+    transform: translateY(-2px);
   }
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .camera__dots i {
+    animation: none;
   }
+}
+
+.camera__target {
+  margin: 1.67px; /* the icon sits in a 20px box */
+}
+
+.camera__retry {
+  position: absolute;
+  top: 63.3%;
+  left: 50%;
+  padding: 16px 24px;
+  transform: translate(-50%, -50%);
+}
+
+/* Detected objects */
+.detection {
+  position: absolute;
+  border: 1.5px solid #ffffff80;
+  border-radius: 28px;
+  pointer-events: none;
+}
+
+.detection--focused {
+  z-index: 1;
+  border: 3px solid #fff;
+  background: #ffffff14;
+}
+
+.detection--pinched {
+  border-color: var(--color-brand);
+}
+
+.detection__label {
+  position: absolute;
+  top: 10px;
+  left: 14px;
+  display: flex;
+  gap: 6px;
+  color: #fff;
+  text-shadow: 0 1px 4px #000000e6;
+  white-space: nowrap;
+}
+
+.detection__name::first-letter {
+  text-transform: uppercase;
+}
+
+.detection__name {
+  display: inline-block;
+}
+
+.detection--focused .detection__label {
+  top: -44px;
+  left: -18px;
+  padding: 6px 12px;
+  border: 1px solid #ffffffb3;
+  border-radius: 999px;
+  background: #ffffffd9;
+  box-shadow: 0 8px 24px #00000014;
+  color: var(--color-text);
+  text-shadow: none;
+}
+
+.camera__line {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Pointing finger */
+.fingertip {
+  position: absolute;
+  z-index: 2;
+  width: 64px;
+  height: 64px;
+  border: 1.5px solid #ffffffb3;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 7.5px, #ffffff40 8.5px);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.fingertip--pinched {
+  border: 5px solid var(--color-brand);
+}
+
+/* Tapped point */
+.tap {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.tap img {
+  position: absolute;
+  max-width: none;
+  transform: translate(-50%, -50%);
 }

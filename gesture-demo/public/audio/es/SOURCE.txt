@@ -1,0 +1,6 @@
+Computer-generated recordings of the Spanish words in the app, made with Piper
+(voice es_ES-sharvard-medium, female speaker). The voice is based on the Sharvard
+Corpus, https://datashare.ed.ac.uk/handle/10283/574, licensed under CC BY 3.0:
+http://creativecommons.org/licenses/by/3.0/
+The recordings were trimmed and evened out in volume.
+src/data/recordings.json lists which file belongs to which word.

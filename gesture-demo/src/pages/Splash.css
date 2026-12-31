@@ -1,0 +1,27 @@
+.splash {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(
+    134% 28.5% at 50% 50%,
+    #9c1f5c 0%,
+    #811048 50%,
+    #603 100%
+  );
+  color: #fff;
+  animation: splash-out 0.3s 1.2s ease-out forwards;
+}
+
+.splash p {
+  font-size: 96px;
+  line-height: 115px;
+}
+
+@keyframes splash-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
