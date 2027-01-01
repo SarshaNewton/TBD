@@ -14,6 +14,18 @@ const loadSaved = () => {
     }
 };
 
+// Also per tab: who is taking part, filled in by the researcher in Profile
+const participantKey = 'participant';
+const firstParticipant = { number: '01', session: '1' };
+
+const loadParticipant = () => {
+    try {
+        return JSON.parse(sessionStorage.getItem(participantKey)) ?? firstParticipant;
+    } catch {
+        return firstParticipant;
+    }
+};
+
 const StudyProvider = ({ children }) => {
     const [speaking, setSpeaking] = useState('English');
     const [learning, setLearning] = useState('Spanish');
@@ -22,6 +34,13 @@ const StudyProvider = ({ children }) => {
     const [learned, setLearned] = useState(['silla', 'planta', 'ventana']);
 
     const [saved, setSaved] = useState(loadSaved);
+    const [participant, setParticipant] = useState(loadParticipant);
+
+    useEffect(() => {
+        try {
+            sessionStorage.setItem(participantKey, JSON.stringify(participant));
+        } catch { /* no storage: lasts until a reload */ }
+    }, [participant]);
 
     useEffect(() => {
         try {
@@ -42,7 +61,8 @@ const StudyProvider = ({ children }) => {
         firstInput, setFirstInput,
         learned, setLearned,
         saved, toggleSaved,
-    }), [speaking, learning, outputMode, firstInput, learned, saved, toggleSaved]);
+        participant, setParticipant,
+    }), [speaking, learning, outputMode, firstInput, learned, saved, toggleSaved, participant]);
 
     return <StudyContext value={value}>{children}</StudyContext>;
 };

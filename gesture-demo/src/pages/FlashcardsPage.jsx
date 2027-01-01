@@ -46,8 +46,8 @@ const Flashcards = () => {
                 <span className="flashcards__behind flashcards__behind--2" />
                 <span className="flashcards__behind flashcards__behind--1" />
                 <div className={`flashcard ${flipped ? '' : 'flashcard--front'}`} onClick={flip}>
-                    <Photo className="flashcard__photo" crop={item.card} color={item.color}>
-                        {/* Without a photo, the front asks for the word in English */}
+                    <Photo className="flashcard__photo" word={item.word} crop={item.card} color={item.color}>
+                        {/* Without a picture, the front asks for the word in English */}
                         {!flipped && <span className="text-30 bold">{item.translation}</span>}
                     </Photo>
                     {flipped && <>

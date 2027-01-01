@@ -24,6 +24,47 @@
   gap: 2px;
 }
 
+.participant__form {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.participant__field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* 16px or more, otherwise iPhones zoom in on the field */
+.participant__field input {
+  flex: 0 1 64px;
+  width: 0;
+  min-width: 0;
+  padding: 6px 2px;
+  border: 1.5px solid transparent;
+  border-radius: 9px;
+  background: var(--color-bg);
+  color: inherit;
+  font-family: inherit;
+  font-size: 16px;
+  text-align: center;
+}
+
+.participant__field input:focus {
+  border-color: var(--color-brand);
+  outline: none;
+}
+
+/* A larger area to tap, without moving the word */
+.participant__edit {
+  margin: -12px;
+  padding: 12px;
+}
+
 .study-setup {
   display: flex;
   flex-direction: column;

@@ -44,7 +44,8 @@ const getGrammar = (word) => {
     return /[ ¡¿]/.test(word) || /^[A-ZÁÉÍÓÚ]/.test(word) ? 'phrase' : 'adjective';
 };
 
-// A word from the word map as a vocabulary item. There is no photo of these.
+// A word from the word map as a vocabulary item. Instead of a photo it gets
+// an illustration, if there is one in illustrations.json.
 export const toVocabularyItem = ({ word, translation }) => (
     vocabulary.find((item) => item.word === word) ?? {
         id: word,

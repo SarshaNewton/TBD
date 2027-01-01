@@ -54,7 +54,7 @@ const Vocab = () => {
                 ? <ul className="vocab__list card">
                     {words.map(item => (
                         <li key={item.id}>
-                            <Photo className="vocab__photo" crop={item.thumb} color={item.color} />
+                            <Photo className="vocab__photo" word={item.word} crop={item.thumb} color={item.color} />
                             <span className="vocab__word">
                                 <span className="text-20 bold">{item.word}</span>
                                 <span className="text-15 muted">{item.translation}</span>

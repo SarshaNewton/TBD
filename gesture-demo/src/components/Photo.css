@@ -45,3 +45,14 @@
 .photo--empty img {
   position: static;
 }
+
+.photo--illustration {
+  background: var(--color-brand-tint);
+}
+
+.photo--illustration img {
+  width: 72%;
+  height: 72%;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+}

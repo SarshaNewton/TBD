@@ -1,10 +1,16 @@
+import illustrations from '../data/illustrations.json';
 import room from '../assets/room.png';
 import wordMapIcon from '../assets/icons/word-map.svg';
 import './Photo.css';
 
-// Part of the example photo, a color swatch for colors, or a plain tile with
-// "children" (or an icon) for words without a photo.
-export const Photo = ({ crop, color, className = '', children }) => {
+// Part of the example photo, a color swatch for colors, an illustration of the
+// word, or a plain tile with "children" (or an icon) for words you cannot picture.
+export const Photo = ({ word, crop, color, className = '', children }) => {
+    if (!crop && !color && illustrations[word]) return (
+        <span className={`photo photo--illustration ${className}`}>
+            <img src={`/illustrations/${illustrations[word]}.svg`} alt="" />
+        </span>
+    );
     if (!crop && !color) return (
         <span className={`photo photo--empty ${className}`}>{children || <img src={wordMapIcon} alt="" />}</span>
     );

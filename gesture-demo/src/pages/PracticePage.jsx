@@ -8,11 +8,12 @@ import listenIcon from '../assets/icons/listen.svg';
 import wordMapIcon from '../assets/icons/word-map.svg';
 import '../styles/PracticePage.css';
 
+const needWords = ['/practice/flashcards', '/practice/listen'];
+
 const modes = [
     { icon: flashcardsIcon, title: 'Flashcards', text: 'Flip through your words with their photos', to: '/practice/flashcards' },
     { icon: contextIcon, title: 'Words in context', text: 'Learn sentences around each word', to: '/practice/context' },
-    // No screen has been designed for this one yet, so it is disabled
-    { icon: listenIcon, title: 'Listen and repeat', text: 'Practice saying the words out loud' },
+    { icon: listenIcon, title: 'Listen and repeat', text: 'Practice saying the words out loud', to: '/practice/listen' },
     { icon: wordMapIcon, title: 'Word map', text: 'Explore words related to yours', to: '/wordmap', state: { name: 'chair' } },
 ];
 
@@ -38,7 +39,7 @@ const Practice = () => {
 
             <div className="modes">
                 {modes.map(({ icon, title, text, to, state }) => (
-                    <button key={title} type="button" className="mode card" disabled={!to || (to === '/practice/flashcards' && !saved.length)}
+                    <button key={title} type="button" className="mode card" disabled={needWords.includes(to) && !saved.length}
                         onClick={() => nav(to, { state })}>
                         <span className="mode__icon"><img src={icon} alt="" /></span>
                         <span className="mode__text">

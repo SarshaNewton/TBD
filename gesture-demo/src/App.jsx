@@ -10,6 +10,7 @@ import Vocab from './pages/VocabPage';
 import Practice from './pages/PracticePage';
 import Flashcards from './pages/FlashcardsPage';
 import WordsInContext from './pages/WordsInContextPage';
+import ListenRepeat from './pages/ListenRepeatPage';
 import Profile from './pages/ProfilePage';
 
 function App() {
@@ -31,6 +32,7 @@ function App() {
                     <Route path='/practice' element={<Practice/>}/>
                     <Route path='/practice/flashcards' element={<Flashcards/>}/>
                     <Route path='/practice/context' element={<WordsInContext/>}/>
+                    <Route path='/practice/listen' element={<ListenRepeat/>}/>
                     <Route path='/profile' element={<Profile/>}/>
                 </Routes>
             </BrowserRouter>
