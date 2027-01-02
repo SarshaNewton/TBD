@@ -1,0 +1,16 @@
+.play-button {
+  flex: none;
+  display: flex;
+  align-items: center;
+  padding: 9px;
+  border-radius: 999px;
+  background: var(--color-bg);
+}
+
+.play-button img {
+  display: block;
+}
+
+.play-button--on {
+  box-shadow: 0 0 0 2px var(--color-brand);
+}

@@ -1,0 +1,58 @@
+.photo {
+  position: relative;
+  display: block;
+  flex: none;
+  overflow: hidden;
+}
+
+.photo img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-width: none;
+  height: auto;
+}
+
+.blurred-room {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.blurred-room img {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  min-width: 159.8%; /* 687 of 430 */
+  height: 110.5%; /* 1030 of 932 */
+  object-fit: cover;
+}
+
+.blurred-room span {
+  position: absolute;
+  inset: 0;
+}
+
+.photo--empty {
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  background: var(--color-brand-tint);
+  color: var(--color-brand);
+  text-align: center;
+}
+
+.photo--empty img {
+  position: static;
+}
+
+.photo--illustration {
+  background: var(--color-brand-tint);
+}
+
+.photo--illustration img {
+  width: 72%;
+  height: 72%;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+}

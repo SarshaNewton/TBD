@@ -1,7 +1,7 @@
 import {useEffect, useState, useRef} from 'react';
 
-export function useCamera() {
-    const [isActive, setIsActive] = useState(false);
+export function useCamera(startActive = false) {
+    const [isActive, setIsActive] = useState(startActive);
     const[error, setError] = useState(null);
     const videoRef = useRef(null);
 

@@ -1,0 +1,78 @@
+.dim {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  background: #2b001466;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s, visibility 0.35s;
+}
+
+.language-panel {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 13;
+  padding: 82px 18px 26px;
+  border-radius: 0 0 34px 34px;
+  background: var(--color-surface);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-60%);
+  transition: opacity 0.35s, visibility 0.35s, transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.dim.is-open,
+.language-panel.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.language-panel h2 {
+  margin: 0 4px 15px;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 29px;
+}
+
+.language-panel__flags {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.language-panel__flags button {
+  --flag: min(21.4vw, 92px);
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding-top: 4px;
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 20px;
+  transition: transform 0.2s;
+}
+
+.language-panel__flags button:enabled:active {
+  opacity: 1;
+  transform: scale(0.92);
+}
+
+/* The ring has its space on every flag, so nothing moves when you choose another */
+.language-panel__ring {
+  padding: 4px;
+  border: 4px solid transparent;
+  border-radius: 50%;
+}
+
+[aria-pressed='true'] .language-panel__ring {
+  border-color: var(--color-brand);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dim,
+  .language-panel,
+  .language-panel__flags button {
+    transition: none;
+  }
+}

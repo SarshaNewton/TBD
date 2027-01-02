@@ -1,0 +1,387 @@
+{
+    "montar": [
+        {"word": "montar en bici", "translation": "to ride a bike"},
+        {"word": "montar a caballo", "translation": "to ride a horse"},
+        {"word": "montar en moto", "translation": "to ride a motorbike"},
+        {"word": "Me gusta montar en bici", "translation": "I like riding a bike"},
+        {"word": "¿Sabes montar en bici?", "translation": "Can you ride a bike?"}
+    ],
+    "conducir": [
+        {"word": "conducir un coche", "translation": "to drive a car"},
+        {"word": "conducir despacio", "translation": "to drive slowly"},
+        {"word": "conducir de noche", "translation": "to drive at night"},
+        {"word": "Estoy conduciendo", "translation": "I am driving"},
+        {"word": "¿Sabes conducir?", "translation": "Can you drive?"}
+    ],
+    "volar": [
+        {"word": "volar en avión", "translation": "to fly by plane"},
+        {"word": "volar alto", "translation": "to fly high"},
+        {"word": "volar a Madrid", "translation": "to fly to Madrid"},
+        {"word": "Los pájaros vuelan", "translation": "Birds fly"},
+        {"word": "Me da miedo volar", "translation": "I am afraid of flying"}
+    ],
+    "viajar": [
+        {"word": "viajar en tren", "translation": "to travel by train"},
+        {"word": "viajar a España", "translation": "to travel to Spain"},
+        {"word": "viajar con amigos", "translation": "to travel with friends"},
+        {"word": "Me gusta viajar", "translation": "I like to travel"},
+        {"word": "¿Viajas mucho?", "translation": "Do you travel a lot?"}
+    ],
+    "transportar": [
+        {"word": "transportar muebles", "translation": "to transport furniture"},
+        {"word": "transportar comida", "translation": "to transport food"},
+        {"word": "transportar agua", "translation": "to transport water"},
+        {"word": "El camión transporta fruta", "translation": "The truck transports fruit"},
+        {"word": "¿Qué transportas?", "translation": "What are you transporting?"}
+    ],
+    "navegar": [
+        {"word": "navegar en barco", "translation": "to sail on a boat"},
+        {"word": "navegar por el mar", "translation": "to sail the sea"},
+        {"word": "navegar por internet", "translation": "to browse the internet"},
+        {"word": "Quiero navegar", "translation": "I want to sail"},
+        {"word": "¿Sabes navegar?", "translation": "Can you sail?"}
+    ],
+    "esperar": [
+        {"word": "esperar el autobús", "translation": "to wait for the bus"},
+        {"word": "esperar a un amigo", "translation": "to wait for a friend"},
+        {"word": "esperar un momento", "translation": "to wait a moment"},
+        {"word": "Estoy esperando", "translation": "I am waiting"},
+        {"word": "¡Espera!", "translation": "Wait!"}
+    ],
+    "parar": [
+        {"word": "parar el coche", "translation": "to stop the car"},
+        {"word": "parar un taxi", "translation": "to stop a taxi"},
+        {"word": "parar de hablar", "translation": "to stop talking"},
+        {"word": "El tren para aquí", "translation": "The train stops here"},
+        {"word": "¡Para!", "translation": "Stop!"}
+    ],
+    "aparcar": [
+        {"word": "aparcar el coche", "translation": "to park the car"},
+        {"word": "aparcar en la calle", "translation": "to park on the street"},
+        {"word": "aparcar cerca", "translation": "to park nearby"},
+        {"word": "¿Dónde puedo aparcar?", "translation": "Where can I park?"},
+        {"word": "No se puede aparcar aquí", "translation": "You can't park here"}
+    ],
+    "pagar": [
+        {"word": "pagar la cuenta", "translation": "to pay the bill"},
+        {"word": "pagar con tarjeta", "translation": "to pay by card"},
+        {"word": "pagar en efectivo", "translation": "to pay in cash"},
+        {"word": "Quiero pagar", "translation": "I want to pay"},
+        {"word": "¿Puedo pagar con tarjeta?", "translation": "Can I pay by card?"}
+    ],
+    "descansar": [
+        {"word": "descansar un poco", "translation": "to rest a little"},
+        {"word": "descansar en casa", "translation": "to rest at home"},
+        {"word": "descansar en el sofá", "translation": "to rest on the couch"},
+        {"word": "Necesito descansar", "translation": "I need to rest"},
+        {"word": "¡Descansa!", "translation": "Get some rest!"}
+    ],
+    "cantar": [
+        {"word": "cantar una canción", "translation": "to sing a song"},
+        {"word": "cantar en la ducha", "translation": "to sing in the shower"},
+        {"word": "cantar bien", "translation": "to sing well"},
+        {"word": "Me gusta cantar", "translation": "I like to sing"},
+        {"word": "El pájaro canta", "translation": "The bird sings"}
+    ],
+    "maullar": [
+        {"word": "maullar de hambre", "translation": "to meow from hunger"},
+        {"word": "maullar por la noche", "translation": "to meow at night"},
+        {"word": "empezar a maullar", "translation": "to start meowing"},
+        {"word": "El gato maúlla", "translation": "The cat meows"},
+        {"word": "¿Por qué maúlla?", "translation": "Why is it meowing?"}
+    ],
+    "ladrar": [
+        {"word": "ladrar fuerte", "translation": "to bark loudly"},
+        {"word": "ladrar al cartero", "translation": "to bark at the mailman"},
+        {"word": "dejar de ladrar", "translation": "to stop barking"},
+        {"word": "El perro ladra", "translation": "The dog barks"},
+        {"word": "¿Por qué ladra?", "translation": "Why is it barking?"}
+    ],
+    "pasear": [
+        {"word": "pasear al perro", "translation": "to walk the dog"},
+        {"word": "pasear por el parque", "translation": "to walk in the park"},
+        {"word": "pasear por la playa", "translation": "to walk on the beach"},
+        {"word": "Estoy paseando", "translation": "I am taking a walk"},
+        {"word": "¿Quieres pasear?", "translation": "Do you want to walk?"}
+    ],
+    "galopar": [
+        {"word": "galopar rápido", "translation": "to gallop fast"},
+        {"word": "galopar por el campo", "translation": "to gallop through the field"},
+        {"word": "galopar por la playa", "translation": "to gallop on the beach"},
+        {"word": "El caballo galopa", "translation": "The horse gallops"},
+        {"word": "¡Mira cómo galopa!", "translation": "Look how it gallops!"}
+    ],
+    "dormir": [
+        {"word": "dormir bien", "translation": "to sleep well"},
+        {"word": "dormir ocho horas", "translation": "to sleep eight hours"},
+        {"word": "dormir la siesta", "translation": "to take a nap"},
+        {"word": "Quiero dormir", "translation": "I want to sleep"},
+        {"word": "¿Has dormido bien?", "translation": "Did you sleep well?"}
+    ],
+    "correr": [
+        {"word": "correr rápido", "translation": "to run fast"},
+        {"word": "correr en el parque", "translation": "to run in the park"},
+        {"word": "correr una maratón", "translation": "to run a marathon"},
+        {"word": "Me gusta correr", "translation": "I like to run"},
+        {"word": "¡Corre!", "translation": "Run!"}
+    ],
+    "llevar": [
+        {"word": "llevar una mochila", "translation": "to carry a backpack"},
+        {"word": "llevar gafas", "translation": "to wear glasses"},
+        {"word": "llevar a los niños", "translation": "to take the children"},
+        {"word": "¿Qué llevas ahí?", "translation": "What do you have there?"},
+        {"word": "¿Me lo puedo llevar?", "translation": "Can I take it with me?"}
+    ],
+    "abrir": [
+        {"word": "abrir la puerta", "translation": "to open the door"},
+        {"word": "abrir la ventana", "translation": "to open the window"},
+        {"word": "abrir un regalo", "translation": "to open a present"},
+        {"word": "¿Puedes abrir la botella?", "translation": "Can you open the bottle?"},
+        {"word": "¿A qué hora abren?", "translation": "What time do they open?"}
+    ],
+    "empacar": [
+        {"word": "empacar la ropa", "translation": "to pack the clothes"},
+        {"word": "empacar los zapatos", "translation": "to pack the shoes"},
+        {"word": "empacar para el viaje", "translation": "to pack for the trip"},
+        {"word": "Tengo que empacar", "translation": "I have to pack"},
+        {"word": "¿Ya has empacado?", "translation": "Have you packed yet?"}
+    ],
+    "lanzar": [
+        {"word": "lanzar la pelota", "translation": "to throw the ball"},
+        {"word": "lanzar una moneda", "translation": "to toss a coin"},
+        {"word": "lanzar lejos", "translation": "to throw far"},
+        {"word": "Te toca lanzar", "translation": "It's your turn to throw"},
+        {"word": "¡Lánzala!", "translation": "Throw it!"}
+    ],
+    "atrapar": [
+        {"word": "atrapar la pelota", "translation": "to catch the ball"},
+        {"word": "atrapar un ratón", "translation": "to catch a mouse"},
+        {"word": "atrapar al ladrón", "translation": "to catch the thief"},
+        {"word": "¡Atrápalo!", "translation": "Catch it!"},
+        {"word": "¡Lo atrapé!", "translation": "I caught it!"}
+    ],
+    "esquiar": [
+        {"word": "esquiar en los Alpes", "translation": "to ski in the Alps"},
+        {"word": "esquiar rápido", "translation": "to ski fast"},
+        {"word": "aprender a esquiar", "translation": "to learn to ski"},
+        {"word": "Me gusta esquiar", "translation": "I like to ski"},
+        {"word": "¿Sabes esquiar?", "translation": "Can you ski?"}
+    ],
+    "deslizarse": [
+        {"word": "deslizarse por la nieve", "translation": "to slide on the snow"},
+        {"word": "deslizarse por el hielo", "translation": "to slide on the ice"},
+        {"word": "deslizarse despacio", "translation": "to slide slowly"},
+        {"word": "Me deslizo rápido", "translation": "I slide fast"},
+        {"word": "¡Mira cómo se desliza!", "translation": "Look how it slides!"}
+    ],
+    "jugar": [
+        {"word": "jugar al fútbol", "translation": "to play soccer"},
+        {"word": "jugar a las cartas", "translation": "to play cards"},
+        {"word": "jugar con el perro", "translation": "to play with the dog"},
+        {"word": "¿Quieres jugar?", "translation": "Do you want to play?"},
+        {"word": "¿A qué jugamos?", "translation": "What shall we play?"}
+    ],
+    "patear": [
+        {"word": "patear la pelota", "translation": "to kick the ball"},
+        {"word": "patear fuerte", "translation": "to kick hard"},
+        {"word": "patear una piedra", "translation": "to kick a stone"},
+        {"word": "¡Patea la pelota!", "translation": "Kick the ball!"},
+        {"word": "Me toca patear", "translation": "It's my turn to kick"}
+    ],
+    "golpear": [
+        {"word": "golpear la pelota", "translation": "to hit the ball"},
+        {"word": "golpear la mesa", "translation": "to hit the table"},
+        {"word": "golpear fuerte", "translation": "to hit hard"},
+        {"word": "Me he golpeado el pie", "translation": "I hit my foot"},
+        {"word": "¡No golpees la puerta!", "translation": "Don't bang the door!"}
+    ],
+    "saltar": [
+        {"word": "saltar alto", "translation": "to jump high"},
+        {"word": "saltar la cuerda", "translation": "to jump rope"},
+        {"word": "saltar al agua", "translation": "to jump into the water"},
+        {"word": "El gato salta", "translation": "The cat jumps"},
+        {"word": "¡Salta!", "translation": "Jump!"}
+    ],
+    "nadar": [
+        {"word": "nadar en el mar", "translation": "to swim in the sea"},
+        {"word": "nadar en la piscina", "translation": "to swim in the pool"},
+        {"word": "aprender a nadar", "translation": "to learn to swim"},
+        {"word": "Me gusta nadar", "translation": "I like to swim"},
+        {"word": "¿Sabes nadar?", "translation": "Can you swim?"}
+    ],
+    "brindar": [
+        {"word": "brindar con vino", "translation": "to toast with wine"},
+        {"word": "brindar por la vida", "translation": "to toast to life"},
+        {"word": "brindar por los novios", "translation": "to toast the newlyweds"},
+        {"word": "Quiero brindar", "translation": "I want to make a toast"},
+        {"word": "¡Brindemos!", "translation": "Let's toast!"}
+    ],
+    "beber": [
+        {"word": "beber agua", "translation": "to drink water"},
+        {"word": "beber café", "translation": "to drink coffee"},
+        {"word": "beber un zumo", "translation": "to drink a juice"},
+        {"word": "Quiero beber algo", "translation": "I want something to drink"},
+        {"word": "¿Qué quieres beber?", "translation": "What do you want to drink?"}
+    ],
+    "comer": [
+        {"word": "comer fruta", "translation": "to eat fruit"},
+        {"word": "comer pan", "translation": "to eat bread"},
+        {"word": "comer fuera", "translation": "to eat out"},
+        {"word": "Quiero comer algo", "translation": "I want to eat something"},
+        {"word": "¿Qué quieres comer?", "translation": "What do you want to eat?"}
+    ],
+    "cortar": [
+        {"word": "cortar el pan", "translation": "to cut the bread"},
+        {"word": "cortar papel", "translation": "to cut paper"},
+        {"word": "cortar el pelo", "translation": "to cut hair"},
+        {"word": "¿Lo puedes cortar?", "translation": "Can you cut it?"},
+        {"word": "Me he cortado", "translation": "I cut myself"}
+    ],
+    "remover": [
+        {"word": "remover el café", "translation": "to stir the coffee"},
+        {"word": "remover la sopa", "translation": "to stir the soup"},
+        {"word": "remover el azúcar", "translation": "to stir in the sugar"},
+        {"word": "Hay que remover bien", "translation": "You have to stir well"},
+        {"word": "¡No dejes de remover!", "translation": "Don't stop stirring!"}
+    ],
+    "pelar": [
+        {"word": "pelar un plátano", "translation": "to peel a banana"},
+        {"word": "pelar patatas", "translation": "to peel potatoes"},
+        {"word": "pelar una naranja", "translation": "to peel an orange"},
+        {"word": "¿Me la pelas?", "translation": "Can you peel it for me?"},
+        {"word": "Es fácil de pelar", "translation": "It is easy to peel"}
+    ],
+    "exprimir": [
+        {"word": "exprimir una naranja", "translation": "to squeeze an orange"},
+        {"word": "exprimir un limón", "translation": "to squeeze a lemon"},
+        {"word": "exprimir la esponja", "translation": "to squeeze the sponge"},
+        {"word": "Exprimo dos naranjas", "translation": "I squeeze two oranges"},
+        {"word": "¿La puedes exprimir?", "translation": "Can you squeeze it?"}
+    ],
+    "celebrar": [
+        {"word": "celebrar un cumpleaños", "translation": "to celebrate a birthday"},
+        {"word": "celebrar la Navidad", "translation": "to celebrate Christmas"},
+        {"word": "celebrar una fiesta", "translation": "to have a party"},
+        {"word": "¡Vamos a celebrarlo!", "translation": "Let's celebrate!"},
+        {"word": "¿Qué celebramos?", "translation": "What are we celebrating?"}
+    ],
+    "relajarse": [
+        {"word": "relajarse en casa", "translation": "to relax at home"},
+        {"word": "relajarse en el sofá", "translation": "to relax on the couch"},
+        {"word": "relajarse con música", "translation": "to relax with music"},
+        {"word": "Necesito relajarme", "translation": "I need to relax"},
+        {"word": "¡Relájate!", "translation": "Relax!"}
+    ],
+    "regar": [
+        {"word": "regar las plantas", "translation": "to water the plants"},
+        {"word": "regar el jardín", "translation": "to water the garden"},
+        {"word": "regar cada semana", "translation": "to water every week"},
+        {"word": "Tengo que regar", "translation": "I have to water the plants"},
+        {"word": "¿La has regado?", "translation": "Have you watered it?"}
+    ],
+    "ver": [
+        {"word": "ver la televisión", "translation": "to watch television"},
+        {"word": "ver una película", "translation": "to watch a movie"},
+        {"word": "ver las noticias", "translation": "to watch the news"},
+        {"word": "¿Qué quieres ver?", "translation": "What do you want to watch?"},
+        {"word": "No veo nada", "translation": "I can't see anything"}
+    ],
+    "trabajar": [
+        {"word": "trabajar en casa", "translation": "to work at home"},
+        {"word": "trabajar mucho", "translation": "to work a lot"},
+        {"word": "trabajar en equipo", "translation": "to work as a team"},
+        {"word": "Estoy trabajando", "translation": "I am working"},
+        {"word": "¿Dónde trabajas?", "translation": "Where do you work?"}
+    ],
+    "escribir": [
+        {"word": "escribir un correo", "translation": "to write an email"},
+        {"word": "escribir una carta", "translation": "to write a letter"},
+        {"word": "escribir a mano", "translation": "to write by hand"},
+        {"word": "Estoy escribiendo", "translation": "I am writing"},
+        {"word": "¿Cómo se escribe?", "translation": "How do you spell it?"}
+    ],
+    "hacer clic": [
+        {"word": "hacer clic aquí", "translation": "to click here"},
+        {"word": "hacer clic en el botón", "translation": "to click the button"},
+        {"word": "hacer doble clic", "translation": "to double-click"},
+        {"word": "Haz clic en la foto", "translation": "Click on the photo"},
+        {"word": "¿Dónde hago clic?", "translation": "Where do I click?"}
+    ],
+    "teclear": [
+        {"word": "teclear rápido", "translation": "to type fast"},
+        {"word": "teclear la contraseña", "translation": "to type the password"},
+        {"word": "teclear un número", "translation": "to type a number"},
+        {"word": "Teclea tu nombre", "translation": "Type your name"},
+        {"word": "Estoy tecleando", "translation": "I am typing"}
+    ],
+    "llamar": [
+        {"word": "llamar por teléfono", "translation": "to call by phone"},
+        {"word": "llamar a un amigo", "translation": "to call a friend"},
+        {"word": "llamar a la puerta", "translation": "to knock on the door"},
+        {"word": "Te llamo luego", "translation": "I'll call you later"},
+        {"word": "¿Cómo te llamas?", "translation": "What is your name?"}
+    ],
+    "enviar mensajes": [
+        {"word": "enviar un mensaje", "translation": "to send a message"},
+        {"word": "enviar una foto", "translation": "to send a photo"},
+        {"word": "enviar un correo", "translation": "to send an email"},
+        {"word": "Te envío un mensaje", "translation": "I'll send you a message"},
+        {"word": "¿Me lo puedes enviar?", "translation": "Can you send it to me?"}
+    ],
+    "calentar": [
+        {"word": "calentar la comida", "translation": "to heat the food"},
+        {"word": "calentar agua", "translation": "to heat water"},
+        {"word": "calentar la leche", "translation": "to heat the milk"},
+        {"word": "¿Lo caliento?", "translation": "Shall I heat it up?"},
+        {"word": "¿Está caliente?", "translation": "Is it hot?"}
+    ],
+    "hornear": [
+        {"word": "hornear pan", "translation": "to bake bread"},
+        {"word": "hornear una tarta", "translation": "to bake a cake"},
+        {"word": "hornear galletas", "translation": "to bake cookies"},
+        {"word": "Me gusta hornear", "translation": "I like to bake"},
+        {"word": "Hornear 30 minutos", "translation": "Bake for 30 minutes"}
+    ],
+    "lavar": [
+        {"word": "lavar los platos", "translation": "to wash the dishes"},
+        {"word": "lavar la ropa", "translation": "to wash the clothes"},
+        {"word": "lavarse las manos", "translation": "to wash your hands"},
+        {"word": "Tengo que lavar", "translation": "I have to do the washing"},
+        {"word": "¿Te has lavado las manos?", "translation": "Have you washed your hands?"}
+    ],
+    "conservar": [
+        {"word": "conservar en frío", "translation": "to keep cold"},
+        {"word": "conservar la comida", "translation": "to preserve the food"},
+        {"word": "conservar la calma", "translation": "to keep calm"},
+        {"word": "Se conserva tres días", "translation": "It keeps for three days"},
+        {"word": "¿Cómo se conserva?", "translation": "How do you store it?"}
+    ],
+    "leer": [
+        {"word": "leer un libro", "translation": "to read a book"},
+        {"word": "leer el periódico", "translation": "to read the newspaper"},
+        {"word": "leer en voz alta", "translation": "to read aloud"},
+        {"word": "Me gusta leer", "translation": "I like to read"},
+        {"word": "¿Qué estás leyendo?", "translation": "What are you reading?"}
+    ],
+    "abrazar": [
+        {"word": "abrazar a un amigo", "translation": "to hug a friend"},
+        {"word": "abrazar a mamá", "translation": "to hug mom"},
+        {"word": "abrazar fuerte", "translation": "to hug tightly"},
+        {"word": "¿Te puedo abrazar?", "translation": "Can I hug you?"},
+        {"word": "¡Abrázame!", "translation": "Hug me!"}
+    ],
+    "secar": [
+        {"word": "secar el pelo", "translation": "to dry the hair"},
+        {"word": "secar los platos", "translation": "to dry the dishes"},
+        {"word": "secar la ropa", "translation": "to dry the clothes"},
+        {"word": "Me seco el pelo", "translation": "I dry my hair"},
+        {"word": "Ya está seco", "translation": "It is dry now"}
+    ],
+    "cepillar": [
+        {"word": "cepillarse los dientes", "translation": "to brush your teeth"},
+        {"word": "cepillarse el pelo", "translation": "to brush your hair"},
+        {"word": "cepillar al perro", "translation": "to brush the dog"},
+        {"word": "Me cepillo los dientes", "translation": "I brush my teeth"},
+        {"word": "¿Te has cepillado?", "translation": "Have you brushed?"}
+    ]
+}

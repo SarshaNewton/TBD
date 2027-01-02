@@ -1,145 +1,211 @@
-/* 
-=============================================================================================================
-                                CAMERA STYLES
-=============================================================================================================
-*/
-.camera-container {
-    position: relative;
-    width: 100%;
-    max-width: 640px;
-    margin: 0 auto;
+.camera {
+  background: #000;
 }
 
-.camera-container video {
-    display: block;
-    width: 100%;
-    height: auto;
+.camera__frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 100svh * var(--ratio)); /* the screen is 100svh high */
+  aspect-ratio: var(--ratio);
+  transform: translate(-50%, -50%);
 }
 
-
-/* 
-=============================================================================================================
-                                OBJECT OVERLAY
-=============================================================================================================
-*/
-
-.object-overlay {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
+.camera__frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-/* Default bounding box */
-.bounding-box {
-    position: absolute;
-    border: 2px solid transparent;
-    border-radius: 8px;
-    box-sizing: border-box;
-    color: white;
-    text-shadow: 0 1px 4px black;
-    pointer-events: auto;
-    cursor: pointer;
-    background: transparent;
-    padding: 0;
-    text-align: left;
-    font: inherit;
-
-    transition:
-        border-color 0.18s ease,
-        background-color 0.18s ease,
-        box-shadow 0.18s ease;
+.camera__blur {
+  position: absolute;
+  inset: 0;
+  background: #ffffff26;
+  backdrop-filter: blur(14px);
 }
 
-/* Object label */
-.bounding-box span {
-    color: white;
-    background: transparent;
-    font-weight: 400;
+.camera__shade {
+  position: absolute;
+  inset: auto 0 0;
+  height: 300px;
+  background: linear-gradient(#0000, #00000073);
+  pointer-events: none;
 }
 
-/* Translation text */
-.bounding-box span strong {
-    color: white;
-    font-weight: 700;
+.camera__guide {
+  position: absolute;
+  top: 63.3%; /* 590 of 932 */
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
 }
 
-/* Hover state */
-.bounding-box.targeted {
-    border: 3px solid white;
-    background: rgba(255, 255, 255, 0.1);
-    z-index: 1;
+.camera__hint {
+  position: absolute;
+  top: 92px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 10px 16px;
+  border: 1px solid #ffffffb3;
+  border-radius: 20px;
+  background: #ffffffbf;
+  box-shadow: 0 8px 24px #00000014;
+  backdrop-filter: blur(12px);
+  transform: translateX(-50%);
 }
 
-/* Selected state */
-.bounding-box.selected {
-    border: 3px solid #860044;
-    background: rgba(134, 0, 68, 0.08);
-    box-shadow: 0 0 0 1.5px white;
-    z-index: 2;
-
-    animation: selectionPop 0.3s ease-out;
+/* Three dots that light up one after the other while the camera is busy */
+.camera__dots {
+  display: flex;
+  gap: 4px;
 }
 
-/* Selection animation */
-@keyframes selectionPop {
-    0% {
-        transform: scale(1);
-    }
-
-    45% {
-        transform: scale(0.96);
-    }
-
-    100% {
-        transform: scale(1);
-    }
+.camera__dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-brand);
+  animation: camera-dot 1.2s ease-in-out infinite;
 }
 
-/* 
-=============================================================================================================
-                                HAND OVERLAY
-=============================================================================================================
-*/
-.hand-overlay {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
+.camera__dots i:nth-child(2) {
+  opacity: 0.55;
+  animation-delay: 0.2s;
 }
 
-.hand-landmark {
-    position: absolute;
-    width: 8px;
-    height: 8px;
-    background: hotpink;
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
+.camera__dots i:nth-child(3) {
+  opacity: 0.25;
+  animation-delay: 0.4s;
 }
 
-/* 
-=============================================================================================================
-                                POINTING OVERLAY
-=============================================================================================================
-*/
-.pointing-overlay {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    overflow: hidden;
+@keyframes camera-dot {
+  0%,
+  70%,
+  100% {
+    opacity: 0.25;
+    transform: none;
+  }
+
+  30% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
 }
 
-.finger-indicator {
-    position: absolute;
-    transform: translate(-50%, -50%);
+@media (prefers-reduced-motion: reduce) {
+  .camera__dots i,
+  .detection--pinched {
+    animation: none;
+  }
+}
 
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
+.camera__target {
+  margin: 1.67px; /* the icon sits in a 20px box */
+}
 
-    background: rgba(255, 255, 255, 0.35);
-    border: 2px solid white;
-    box-shadow: 0 0 6px rgba(0, 0, 0, 0.3);
+.camera__retry {
+  position: absolute;
+  top: 63.3%;
+  left: 50%;
+  padding: 16px 24px;
+  transform: translate(-50%, -50%);
+}
 
-    pointer-events: none;
+/* Detected objects */
+.detection {
+  position: absolute;
+  border: 1.5px solid #ffffff80;
+  border-radius: 28px;
+  pointer-events: none;
+}
+
+.detection--focused {
+  z-index: 1;
+  border: 3px solid #fff;
+  background: #ffffff14;
+}
+
+.detection--pinched {
+  border-color: var(--color-brand);
+  background: #8600441f;
+  box-shadow: 0 0 0 1.5px #fff;
+  animation: selection-pop 0.3s ease-out;
+}
+
+@keyframes selection-pop {
+  45% {
+    transform: scale(0.96);
+  }
+}
+
+.detection__label {
+  position: absolute;
+  top: 10px;
+  left: 14px;
+  display: flex;
+  gap: 6px;
+  color: #fff;
+  text-shadow: 0 1px 4px #000000e6;
+  white-space: nowrap;
+}
+
+.detection__name::first-letter {
+  text-transform: uppercase;
+}
+
+.detection__name {
+  display: inline-block;
+}
+
+.detection--focused .detection__label {
+  top: -44px;
+  left: -18px;
+  padding: 6px 12px;
+  border: 1px solid #ffffffb3;
+  border-radius: 999px;
+  background: #ffffffd9;
+  box-shadow: 0 8px 24px #00000014;
+  color: var(--color-text);
+  text-shadow: none;
+}
+
+.camera__line {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Pointing finger */
+.fingertip {
+  position: absolute;
+  z-index: 2;
+  width: 64px;
+  height: 64px;
+  border: 1.5px solid #ffffffb3;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 7.5px, #ffffff40 8.5px);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* Tapped point */
+.tap {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.tap img {
+  position: absolute;
+  max-width: none;
+  transform: translate(-50%, -50%);
 }

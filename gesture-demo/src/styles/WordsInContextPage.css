@@ -1,0 +1,98 @@
+.context-word {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.context-word__photo {
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+}
+
+.context-word__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.context-word__play {
+  padding: 12px;
+  background: var(--color-brand);
+}
+
+.context-forms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.context-forms p {
+  display: flex;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--color-surface);
+}
+
+.context-sentences {
+  margin: 0;
+  padding: 0 16px;
+  list-style: none;
+}
+
+.context-sentences li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+}
+
+.context-sentences li + li {
+  border-top: 1px solid var(--color-divider);
+}
+
+.context-sentences li div {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.context-sentences__play {
+  padding: 8px;
+}
+
+.context-exercise {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+
+.context-exercise__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.context-exercise__options button {
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--color-bg);
+}
+
+.context-exercise__options button[aria-pressed='true'] {
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+}
+
+.context-next {
+  position: sticky;
+  bottom: 24px;
+  margin: auto 0 16px;
+  padding: 16px;
+}

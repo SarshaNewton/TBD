@@ -1,0 +1,32 @@
+.glass-button {
+  position: absolute;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.glass-button img {
+  display: block;
+}
+
+.glass-button--back {
+  top: 16px;
+  left: 18px;
+  width: 48px;
+  height: 48px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-button);
+}
+
+.glass-button--profile {
+  top: 18px;
+  right: 20px;
+  width: 44px;
+  height: 44px;
+  /* Simpler than Figma's glass effect: see-through, so it takes on the background */
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}

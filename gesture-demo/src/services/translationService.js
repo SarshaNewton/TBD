@@ -1,13 +1,12 @@
-import { pipeline } from '@huggingface/transformers'
-
 let translatorPromise
 const translationCache = new Map()
 
 export function initializeTranslator() {
     if (!translatorPromise) {
-        translatorPromise = pipeline(
+        // The library is large, so it is only loaded when a translation is needed
+        translatorPromise = import('@huggingface/transformers').then(({ pipeline }) => pipeline(
             'translation', 'Xenova/opus-mt-en-es', {dtype: 'q8'}
-        ).catch(error => {
+        )).catch(error => {
             translatorPromise = null
             throw error
         })

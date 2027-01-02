@@ -16,8 +16,8 @@ export default function PointingOverlay({ ray, target }) {
 
     return (
         <>
-            <svg
-                className="pointing-overlay"
+            {entry * Math.hypot(ray.endX - ray.x, ray.endY - ray.y) > 0.005 && <svg
+                className="camera__line"
                 viewBox="0 0 1000 1000"
                 preserveAspectRatio="none"
             >
@@ -33,10 +33,10 @@ export default function PointingOverlay({ ray, target }) {
                     fill="none"
                     opacity="0.9"
                 />
-            </svg>
+            </svg>}
 
             <span
-                className="finger-indicator"
+                className="fingertip"
                 style={{
                     left: `${ray.x * 100}%`,
                     top: `${ray.y * 100}%`
