@@ -7,7 +7,7 @@ const variants = {
     profile: { icon: profileIcon, label: 'Profile' },
 };
 
-// Round button at the top of a screen.
+// Round buttons at the top of a screen: solid white to go back, glass for the profile.
 const GlassButton = ({ variant, onClick }) => {
     const { icon, label } = variants[variant];
 

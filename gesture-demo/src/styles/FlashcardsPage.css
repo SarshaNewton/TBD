@@ -1,14 +1,14 @@
 .flashcards {
   position: relative;
   gap: 0;
-  padding-top: 96px;
+  padding-top: 88px;
   /* Figma is 260px at 932px high; shrinks so everything fits on shorter phones */
-  --photo-height: clamp(120px, 100svh - 672px, 260px);
+  --photo-height: clamp(120px, 100svh - 664px, 260px);
 }
 
 .flashcards__title {
   position: absolute;
-  top: 40px;
+  top: 30px;
   left: 0;
   right: 0;
   text-align: center;
@@ -16,8 +16,8 @@
 
 .flashcards__counter {
   position: absolute;
-  top: 34px;
-  right: 24px;
+  top: 24px;
+  right: 20px;
   padding: 8px 12px;
   border-radius: 999px;
   background: var(--color-surface);

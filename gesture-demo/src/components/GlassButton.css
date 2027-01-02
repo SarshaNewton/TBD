@@ -1,32 +1,9 @@
 .glass-button {
   position: absolute;
-  top: 29px;
   z-index: 10;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
   border-radius: 50%;
-  /* Simpler than Figma's glass effect: see-through, so it takes on the background */
-  background: var(--glass-bg);
-  box-shadow: var(--glass-shadow);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-}
-
-.glass-button:enabled {
-  cursor: pointer;
-}
-
-.glass-button:enabled:active {
-  opacity: 0.75;
-}
-
-.glass-button:focus-visible {
-  outline: 2px solid var(--color-brand);
-  outline-offset: 2px;
 }
 
 .glass-button img {
@@ -34,17 +11,22 @@
 }
 
 .glass-button--back {
-  left: 25px;
-}
-
-.glass-button--back img {
-  transform: translateX(-1.4px);
-}
-
-.glass-button--profile img {
-  filter: brightness(0.23); /* #727272 to --color-text */
+  top: 16px;
+  left: 18px;
+  width: 48px;
+  height: 48px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-button);
 }
 
 .glass-button--profile {
-  right: 29px;
+  top: 18px;
+  right: 20px;
+  width: 44px;
+  height: 44px;
+  /* Simpler than Figma's glass effect: see-through, so it takes on the background */
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
 }

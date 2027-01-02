@@ -11,7 +11,7 @@
   min-height: 67px;
 }
 
-.listen-repeat--recording .answer__rings > span img {
+.listen-repeat--your-turn .answer__rings > span img {
   width: 26%;
   filter: brightness(0) invert(1);
 }

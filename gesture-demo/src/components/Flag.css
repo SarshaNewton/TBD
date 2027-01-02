@@ -1,0 +1,23 @@
+.flag {
+  display: block;
+  flex: none;
+  width: var(--flag, 36px);
+  height: var(--flag, 36px);
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+}
+
+.flag img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.flag::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid #0000001a;
+  border-radius: 50%;
+}

@@ -1,21 +1,21 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router';
 
 import { BlurredRoom } from '../components/Photo';
 import ScreenNav from '../components/ScreenNav';
 import { SpeechRings, Waveform } from '../components/SpeechPlayer';
-import { maxSeconds, useVoiceRecorder } from '../hooks/useVoiceRecorder';
-import { canSpeak, playClip, speak, speechProgress, stopSpeaking, useSpeaking } from '../state/speech';
+import { canSpeak, speak, speechProgress, stopSpeaking, useSpeaking } from '../state/speech';
 import { useStudy } from '../state/study';
 import speakerIcon from '../assets/icons/speaker-large.svg';
 import replayIcon from '../assets/icons/replay.svg';
 import micIcon from '../assets/icons/mic-outline.svg';
 import '../styles/ListenRepeatPage.css';
 
-const ownVoice = 'own-voice';
+// How long you get to say the word. Nothing is recorded, the microphone stays off.
+const turnSeconds = 4;
 
-// Runs from 0 to 1 while the word, or the learner, can be heard
-const useProgress = (active, recording) => {
+// Runs from 0 to 1 while the word plays, or while it is your turn
+const useProgress = (active, yourTurn) => {
     const [progress, setProgress] = useState(0);
 
     useEffect(() => {
@@ -23,7 +23,7 @@ const useProgress = (active, recording) => {
         const started = performance.now();
         let frame;
         const update = () => {
-            setProgress(recording ? (performance.now() - started) / 1000 / maxSeconds : speechProgress());
+            setProgress(yourTurn ? (performance.now() - started) / 1000 / turnSeconds : speechProgress());
             frame = requestAnimationFrame(update);
         };
         frame = requestAnimationFrame(update);
@@ -31,7 +31,7 @@ const useProgress = (active, recording) => {
             cancelAnimationFrame(frame);
             setProgress(0);
         };
-    }, [active, recording]);
+    }, [active, yourTurn]);
 
     return progress;
 };
@@ -45,20 +45,13 @@ const ListenRepeat = () => {
     const [index, setIndex] = useState(0);
     const [showText, setShowText] = useState(false);
     const [repeated, setRepeated] = useState(false);
+    const [yourTurn, setYourTurn] = useState(false);
     const [heard, setHeard] = useState(null); // the last word that was played
     const speaking = useSpeaking();
-    const clip = useRef(null);
-
-    const { recording, failed, start, stop, cancel } = useVoiceRecorder((blob, seconds) => {
-        URL.revokeObjectURL(clip.current);
-        clip.current = URL.createObjectURL(blob);
-        setRepeated(true);
-        playClip(ownVoice, clip.current, seconds);
-    });
 
     const item = words[index];
     const word = item?.word;
-    const progress = useProgress(recording || speaking !== null, recording);
+    const progress = useProgress(yourTurn || speaking !== null, yourTurn);
 
     // Say each word when it appears
     useEffect(() => {
@@ -70,25 +63,32 @@ const ListenRepeat = () => {
         if (speaking === word) return () => setHeard(word);
     }, [speaking, word]);
 
-    useEffect(() => () => URL.revokeObjectURL(clip.current), []);
+    useEffect(() => {
+        if (!yourTurn) return;
+        const timer = setTimeout(() => {
+            setYourTurn(false);
+            setRepeated(true);
+        }, turnSeconds * 1000);
+        return () => clearTimeout(timer);
+    }, [yourTurn]);
 
     if (!item) return <Navigate to="/practice" replace />;
 
     const last = index + 1 === words.length;
 
     const replay = () => {
-        cancel();
+        setYourTurn(false);
         speak(word);
     };
 
     const repeat = () => {
-        if (recording) return stop();
-        stopSpeaking(); // otherwise the microphone hears the word too
-        start();
+        stopSpeaking();
+        setYourTurn(!yourTurn);
+        if (yourTurn) setRepeated(true);
     };
 
     const next = () => {
-        cancel();
+        setYourTurn(false);
         if (last) return nav('/practice', { replace: true });
         setIndex(index + 1);
         setShowText(false);
@@ -97,12 +97,10 @@ const ListenRepeat = () => {
 
     let status = repeated ? 'Listen again or go on' : 'Now you say it';
     if (speaking === word || heard !== word) status = 'Listen';
-    if (speaking === ownVoice) status = 'This is you';
-    if (failed) status = 'Say it out loud';
-    if (recording) status = 'Say it now';
+    if (yourTurn) status = 'Say it now';
 
     return (
-        <main className={`fullscreen answer listen-repeat ${recording ? 'listen-repeat--recording' : ''}`}>
+        <main className={`fullscreen answer listen-repeat ${yourTurn ? 'listen-repeat--your-turn' : ''}`}>
             <BlurredRoom blur={50} veil="#ffffff59" />
             <ScreenNav profile={false} />
 
@@ -111,7 +109,7 @@ const ListenRepeat = () => {
                 <span className="semibold">{index + 1} of {words.length}</span>
             </p>
 
-            <SpeechRings icon={recording ? micIcon : speakerIcon} active={recording || speaking !== null} />
+            <SpeechRings icon={yourTurn ? micIcon : speakerIcon} active={yourTurn || speaking !== null} />
 
             <h1 className="answer__status text-22 semibold" aria-live="polite">{status}</h1>
 
@@ -126,7 +124,7 @@ const ListenRepeat = () => {
 
             <Waveform progress={progress} />
             <p className="answer__time text-13 medium muted">
-                {failed ? 'The microphone is not available' : recording ? 'Tap Stop when you are done' : '\u00a0'}
+                {yourTurn ? 'Tap Done when you have said it' : '\u00a0'}
             </p>
 
             <div className="answer__actions text-13 medium muted">
@@ -138,8 +136,8 @@ const ListenRepeat = () => {
                     {last ? 'Done' : 'Next'}
                 </button>
                 <button type="button" onClick={repeat}>
-                    <span className={`answer__round ${recording ? 'answer__round--on' : ''}`}><img src={micIcon} alt="" /></span>
-                    {recording ? 'Stop' : 'Repeat after me'}
+                    <span className={`answer__round ${yourTurn ? 'answer__round--on' : ''}`}><img src={micIcon} alt="" /></span>
+                    {yourTurn ? 'Done' : 'Repeat after me'}
                 </button>
             </div>
         </main>

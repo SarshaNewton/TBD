@@ -1,9 +1,11 @@
+import { languages } from '../data/languages';
 import { useStudy } from '../state/study';
 import './LanguageCard.css';
 
-const languages = ['English','Spanish', 'Dutch', 'Chinese'];
+const toLearn = languages.map(({ name }) => name);
+const toSpeak = ['English', ...toLearn];
 
-const LanguageRow = ({ id, label, value, onChange }) => (
+const LanguageRow = ({ id, label, value, options, onChange }) => (
     <div className="language-row">
         <label className="language-row__label" htmlFor={id}>{label}</label>
         <span className="language-row__value" aria-hidden="true">
@@ -12,7 +14,7 @@ const LanguageRow = ({ id, label, value, onChange }) => (
         </span>
         <select name={id} id={id} value={value}
             onChange={(e) => onChange(e.target.value)}>
-                {languages.map(language => <option key={language} value={language}>{language}</option>)}
+                {options.map(language => <option key={language} value={language}>{language}</option>)}
         </select>
     </div>
 );
@@ -24,9 +26,9 @@ const LanguageCard = ({ darkLabels = false }) => {
     return (
         <div className={`language-card ${darkLabels ? 'language-card--dark-labels' : ''}`}>
             <LanguageRow id="speaking-dropdown" label="I speak"
-                value={speaking} onChange={setSpeaking} />
+                value={speaking} options={toSpeak} onChange={setSpeaking} />
             <LanguageRow id="learning-dropdown" label="I am learning"
-                value={learning} onChange={setLearning} />
+                value={learning} options={toLearn} onChange={setLearning} />
         </div>
     );
 };

@@ -1,135 +1,108 @@
+/* Sizes are the Figma values on 430 x 932 and shrink on smaller screens */
 .home {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 84px var(--screen-padding) var(--screen-padding);
-  text-align: left;
-}
-
-.home button {
-  font-family: inherit;
-  color: inherit;
-  cursor: pointer;
-}
-
-.home button:focus-visible {
-  outline: 2px solid var(--color-brand);
-  outline-offset: 4px;
-}
-
-.home__title {
-  margin: 0;
-  font: 700 var(--type-title) var(--font);
-  letter-spacing: var(--tracking-title);
-}
-
-/* Camera. Sizes are the Figma values at 932px high and shrink on shorter screens. */
-.camera-link {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
-  padding: clamp(16px, 6.87svh, 64px) 0 clamp(12px, 4.3svh, 40px);
-  font: 700 var(--type-heading) var(--font);
-  letter-spacing: var(--tracking-heading);
+  height: 100svh;
+  min-height: 540px;
+  padding: min(106px, 14.2svh) 22px clamp(26px, 7.6svh, 71px);
+  text-align: left;
 }
 
-.camera-button {
-  isolation: isolate;
-  display: grid;
-  place-items: center;
-  width: clamp(148px, 22.75svh, 212px);
-  aspect-ratio: 1;
-  padding: 0;
-  border: 1px solid #ffffffe6;
-  border-radius: 50%;
-  background: #ffffff59;
-  overflow: hidden;
-}
-
-.camera-button__inner {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 83.81%; /* 176 of 210 */
-  aspect-ratio: 1;
-  border: 1.5px solid #fff;
-  border-radius: 50%;
-  background: #ffffff73;
-  box-shadow: inset 0 2px 6px #ffffffe6;
-}
-
-/* The drop shadow (0 12px 32px). In Figma it shows through the translucent disc,
-   which box-shadow never does, so it is a blurred disc behind it. */
-.camera-button__inner::before {
-  content: '';
+.home__language {
   position: absolute;
-  inset: -1.5px;
-  z-index: -1;
-  border-radius: 50%;
-  background: #00000014;
-  filter: blur(16px);
-  transform: translateY(12px);
+  top: 16px;
+  left: 18px;
+  z-index: 14; /* stays on top of the open language panel */
 }
 
-.camera-button__inner img {
-  display: block;
-  width: 46.24%; /* 80 of 173 */
-  height: auto;
-  transform: translateY(-2.5%);
+.home__greeting {
+  align-self: stretch;
+  animation: home-fade 0.35s;
 }
 
-.camera-button:active .camera-button__inner {
-  background: var(--color-divider);
+.home__greeting h1 {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(54px, 10.5svh, 82px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+.home__greeting h1 span {
+  display: inline-block;
+  animation: pop 0.6s both cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+
+.home__greeting p {
+  margin-top: 6px;
+  font-size: 18px;
+  line-height: 22px;
+  color: var(--color-text-secondary);
+}
+
+/* Between the greeting and the book, a little above the middle as in Figma */
+.home__finder {
+  position: relative;
+  margin: auto 0;
+  top: -6px;
+  animation: finder-in 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+/* Letters and words that jump into place */
+@keyframes pop {
+  0% {
+    transform: translateY(0.55em) rotate(8deg) scale(0.5);
+    opacity: 0;
+  }
+
+  60% {
+    transform: translateY(-0.1em) rotate(-3deg) scale(1.06);
+    opacity: 1;
+  }
+
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes home-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes finder-in {
+  from {
+    opacity: 0;
+    transform: scale(1.9);
+  }
 }
 
 /* Vocabulary book */
-.home .book {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 136px;
-  padding: 0;
-  border: 0;
-  background: none;
-  text-align: left;
-}
-
-.home .book:active {
-  opacity: 0.75;
-}
-
-.book__page,
-.book__cover {
-  position: absolute;
-  height: 120px;
-  border-radius: var(--radius-book);
-}
-
-.book__page {
-  border: 1px solid var(--color-divider);
-}
-
-.book__page--back {
-  inset: 14px 15px auto;
-  background: var(--color-surface);
-}
-
-.book__page--front {
-  inset: 7px 9px auto;
-  background: var(--color-page);
-}
-
-.book__cover {
-  inset: 0 5px auto;
+.book {
+  flex: none;
   display: flex;
   align-items: center;
   gap: 18px;
+  width: calc(100% - 14px);
+  height: clamp(104px, 12.9svh, 120px);
   padding-right: 20px;
+  border-radius: var(--radius-book);
   overflow: hidden;
   background: var(--color-brand);
   color: var(--color-on-brand);
-  box-shadow: 0 6px 16px #0000001f;
+  box-shadow: 0 6px 14px #43001f1f;
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  transition: transform 0.2s;
+  animation: home-fade 0.35s;
+}
+
+.book:enabled:active {
+  opacity: 1;
+  transform: scale(0.98);
 }
 
 .book__spine {
@@ -148,16 +121,105 @@
 }
 
 .book__label {
-  font: var(--weight-semibold) var(--type-caption) var(--font);
+  font-weight: 590;
+  font-size: 12px;
+  line-height: 14px;
   color: var(--color-on-brand-label);
 }
 
 .book__title {
-  font: 700 var(--type-heading) var(--font);
-  letter-spacing: var(--tracking-heading);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 26px;
 }
 
 .book__chevron {
-  font: 400 var(--type-title) var(--font);
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 36px;
   color: var(--color-on-brand-muted);
+}
+
+/* The copy on top of the camera page: the viewfinder squeezes, then opens up into the
+   camera. It never catches a tap. */
+.home--leaving {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  height: 100svh;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.home--leaving .home__language,
+.home--leaving .home__greeting,
+.home--leaving .book {
+  z-index: 1;
+  animation: home-out 0.35s forwards;
+}
+
+.home--leaving .home__greeting h1 span,
+.home--leaving .viewfinder__word {
+  animation: none;
+}
+
+.home--leaving .home__finder {
+  animation: none;
+}
+
+.home--leaving .viewfinder {
+  animation: finder-out 0.6s forwards;
+}
+
+/* A see-through window with the background color around it */
+.home__hole {
+  position: absolute;
+  inset: 0 0 auto;
+  aspect-ratio: 1;
+  border-radius: 22px;
+  box-shadow: 0 0 0 200vmax var(--color-bg);
+  animation: hole-open 0.8s forwards;
+}
+
+@keyframes home-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes finder-out {
+  25% {
+    opacity: 1;
+    transform: scale(0.9);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+@keyframes hole-open {
+  0% {
+    transform: none;
+  }
+
+  20% {
+    transform: scale(0.9);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.15, 1);
+  }
+
+  100% {
+    transform: scale(8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home__greeting,
+  .home__greeting h1 span,
+  .home__finder,
+  .book {
+    animation: none;
+    transition: none;
+  }
 }

@@ -1,0 +1,94 @@
+/* All sizes are the Figma values (275px wide) and scale along with --finder */
+.viewfinder {
+  --finder: min(64vw, 29.5svh, 275px);
+  --u: calc(var(--finder) / 275);
+  position: relative;
+  flex: none;
+  width: var(--finder);
+  height: calc(313 * var(--u));
+  color: var(--color-brand);
+}
+
+.viewfinder:enabled:active {
+  opacity: 1;
+}
+
+.viewfinder:focus-visible {
+  outline-offset: 10px;
+  border-radius: 22px;
+}
+
+.viewfinder__corners {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: auto;
+}
+
+.viewfinder__object {
+  position: absolute;
+  top: calc(22 * var(--u));
+  left: calc(74 * var(--u));
+  width: calc(127 * var(--u));
+  height: calc(148.167 * var(--u));
+}
+
+/* Hidden pictures wait a bit smaller and lower, then spring into place */
+.viewfinder__object img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: scale(0.8) translateY(10px);
+  transition: opacity 0.3s, transform 0.5s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.viewfinder__object img.is-shown {
+  opacity: 1;
+  transform: none;
+}
+
+.viewfinder__word {
+  position: absolute;
+  inset: calc(190 * var(--u)) 0 auto;
+  font-weight: 800;
+  font-size: calc(28 * var(--u));
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  animation: pop 0.45s both;
+}
+
+.viewfinder__camera {
+  position: absolute;
+  top: calc(237 * var(--u));
+  left: calc(99.5 * var(--u));
+  display: grid;
+  place-items: center;
+  width: calc(76 * var(--u));
+  height: calc(76 * var(--u));
+  border-radius: 50%;
+  background: var(--color-brand);
+  box-shadow: 0 0 0 calc(7 * var(--u)) var(--color-bg), 0 12px 22px 2px #43001f33;
+  transition: transform 0.2s;
+}
+
+.viewfinder__camera img {
+  width: 50%;
+}
+
+.viewfinder:active .viewfinder__camera {
+  transform: scale(0.95);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viewfinder__object img,
+  .viewfinder__camera {
+    transition: none;
+  }
+
+  .viewfinder__word {
+    animation: none;
+  }
+}

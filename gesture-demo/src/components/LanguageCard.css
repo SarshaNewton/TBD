@@ -11,8 +11,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 15px 0;
-  font: 400 var(--type-body) var(--font);
-  letter-spacing: var(--tracking-body);
+  font: 500 var(--type-body) var(--font);
 }
 
 .language-row + .language-row {
@@ -31,7 +30,7 @@
 }
 
 .language-row__chevron {
-  font: 400 var(--type-heading) var(--font);
+  font: 500 var(--type-heading) var(--font);
   color: var(--color-chevron);
 }
 

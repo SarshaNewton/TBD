@@ -7,7 +7,6 @@ import recordings from '../data/recordings.json';
 // so everyone hears the same natural voice, also without internet.
 const player = new Audio(); // one player: phones allow sound per player, after a tap
 let current = null; // the text that was asked for last
-let length = 0;
 let speaking = null; // the text you hear now
 const listeners = new Set();
 
@@ -21,24 +20,18 @@ player.addEventListener('ended', () => setSpeaking(null));
 
 export const canSpeak = (text) => text in recordings;
 
-// Plays any sound file. seconds is a backup for files that do not know their own length.
-export const playClip = (text, src, seconds = 0) => {
+export const speak = (text) => {
+    if (!canSpeak(text)) return;
     current = text;
-    length = seconds;
-    player.src = src;
+    player.src = `/audio/es/${recordings[text]}.mp3`;
     // Fails when another word interrupts this one, or before the first tap on the page
     player.play().catch(() => { if (current === text) setSpeaking(null); });
 };
 
-export const speak = (text) => {
-    if (canSpeak(text)) playClip(text, `/audio/es/${recordings[text]}.mp3`);
-};
-
 // How far the sound is, from 0 to 1
-export const speechProgress = () => {
-    const total = Number.isFinite(player.duration) ? player.duration : length;
-    return total ? Math.min(player.currentTime / total, 1) : 0;
-};
+export const speechProgress = () => (
+    player.duration ? Math.min(player.currentTime / player.duration, 1) : 0
+);
 
 export const stopSpeaking = () => {
     current = null;

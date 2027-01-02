@@ -1,13 +1,21 @@
-/* Design tokens, taken from Figma (TBD, Page 2). */
+/* Gabarito, stored in the app so it also works without internet. License: gabarito-OFL.txt */
+@font-face {
+  font-family: 'Gabarito';
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('../assets/fonts/gabarito-latin.woff2') format('woff2');
+}
+
+/* Design tokens, taken from Figma (TBD, page "New flow: viewfinder"). */
 :root {
   /* Colors */
-  --color-bg: #f2f2f7;
+  --color-bg: #f3f1f6;
   --color-surface: #fff;
   --color-page: #fafafa;
-  --color-text: #1a1a1a;
-  --color-text-secondary: #6e6e73;
+  --color-text: #1a161b;
+  --color-text-secondary: #625b66;
   --color-chevron: #c7c7cc;
-  --color-divider: #e5e5ea;
+  --color-divider: #ece7ee;
   --color-brand: #603;
   --color-brand-dark: #4a0025;
   --color-on-brand: #fff;
@@ -15,8 +23,13 @@
   --color-on-brand-muted: #ffffffcc;
 
   /* Round glass buttons */
-  --glass-bg: #ffffff73;
-  --glass-shadow: inset 0 0 0 1px #ffffff80, 0 2px 10px #0000000d;
+  --glass-bg: linear-gradient(#e6e6e8b3, #f9f9facc);
+  --glass-shadow: inset 0 0 0 1px #fffffff2, 0 0 0 0.75px #00000038, 0 2px 8px #0000000a;
+
+  /* Shadows */
+  --shadow-button: 0 2px 5px #43001f1c;
+  --shadow-primary: 0 10px 22px #43001f40;
+
   --glass-blur: blur(12px) saturate(1.4);
 
   /* Type: font-size / line-height */
@@ -25,13 +38,8 @@
   --type-body: 17px/20px;
   --type-small: 14px/17px;
   --type-caption: 12px/14px;
-  /* Cancels the tracking Apple's system font adds at each size, so widths match Figma. */
-  --tracking-title: -0.36px;
-  --tracking-heading: 0.29px;
-  --tracking-body: 0.44px;
-  --tracking-small: 0.17px;
-  --weight-semibold: 600; /* SF Pro Semibold; Figma calls it 590 */
-  --font: -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Segoe UI', sans-serif;
+  --weight-semibold: 700; /* labels and names are Bold in the design */
+  --font: 'Gabarito', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Segoe UI', sans-serif;
 
   --color-brand-tint: #f6e8ee;
   --color-field: #e3e3e8;
@@ -46,7 +54,7 @@
   /* Always light. "only" also stops browsers from darkening the page themselves. */
   color-scheme: only light;
 
-  font: 16px/1.45 var(--font);
+  font: 500 16px/1.45 var(--font);
   color: var(--color-text);
   background: var(--color-bg);
   text-rendering: optimizeLegibility;
@@ -109,23 +117,23 @@ button:enabled:active {
   outline-offset: 2px;
 }
 
-/* Text sizes from Figma. Letter spacing cancels the tracking of Apple's system font. */
-.text-12 { font-size: 12px; line-height: 14px; letter-spacing: 0; }
-.text-13 { font-size: 13px; line-height: 16px; letter-spacing: 0.08px; }
-.text-14 { font-size: 14px; line-height: 17px; letter-spacing: 0.17px; }
-.text-15 { font-size: 15px; line-height: 18px; letter-spacing: 0.24px; }
-.text-16 { font-size: 16px; line-height: 19px; letter-spacing: 0.32px; }
-.text-17 { font-size: 17px; line-height: 20px; letter-spacing: 0.44px; }
-.text-18 { font-size: 18px; line-height: 21px; letter-spacing: 0.44px; }
-.text-19 { font-size: 19px; line-height: 23px; letter-spacing: 0.45px; }
-.text-20 { font-size: 20px; line-height: 24px; letter-spacing: 0.45px; }
-.text-22 { font-size: 22px; line-height: 26px; letter-spacing: 0.29px; }
-.text-24 { font-size: 24px; line-height: 29px; letter-spacing: -0.07px; }
-.text-28 { font-size: 28px; line-height: 33px; letter-spacing: -0.38px; }
-.text-30 { font-size: 30px; line-height: 36px; letter-spacing: -0.36px; }
-.text-34 { font-size: 34px; line-height: 41px; letter-spacing: -0.4px; }
-.text-36 { font-size: 36px; line-height: 43px; letter-spacing: -0.37px; }
-.text-38 { font-size: 38px; line-height: 45px; letter-spacing: -0.37px; }
+/* Text sizes */
+.text-12 { font-size: 12px; line-height: 14px; }
+.text-13 { font-size: 13px; line-height: 16px; }
+.text-14 { font-size: 14px; line-height: 17px; }
+.text-15 { font-size: 15px; line-height: 18px; }
+.text-16 { font-size: 16px; line-height: 19px; }
+.text-17 { font-size: 17px; line-height: 20px; }
+.text-18 { font-size: 18px; line-height: 21px; }
+.text-19 { font-size: 19px; line-height: 23px; }
+.text-20 { font-size: 20px; line-height: 24px; }
+.text-22 { font-size: 22px; line-height: 26px; }
+.text-24 { font-size: 24px; line-height: 29px; }
+.text-28 { font-size: 28px; line-height: 33px; }
+.text-30 { font-size: 30px; line-height: 36px; }
+.text-34 { font-size: 34px; line-height: 41px; }
+.text-36 { font-size: 36px; line-height: 43px; }
+.text-38 { font-size: 38px; line-height: 45px; }
 
 .medium { font-weight: 500; }
 .semibold { font-weight: var(--weight-semibold); }
@@ -139,13 +147,17 @@ button:enabled:active {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  padding: 92px var(--screen-padding) var(--screen-padding);
+  padding: 84px var(--screen-padding) var(--screen-padding);
   text-align: left;
 }
 
 .page h1,
 .page h2 {
   margin: 0;
+}
+
+.page h1 {
+  font-weight: 800;
 }
 
 .section-label {
@@ -169,7 +181,9 @@ button:enabled:active {
   border-radius: 999px;
   background: var(--color-brand);
   color: var(--color-on-brand);
+  font-weight: 700;
   text-align: center;
+  box-shadow: var(--shadow-primary);
 }
 
 /* A screen that fills the phone and does not scroll */

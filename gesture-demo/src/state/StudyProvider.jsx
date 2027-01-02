@@ -14,6 +14,17 @@ const loadSaved = () => {
     }
 };
 
+// Also per tab: the ids of the words you answered "I know it" to in Flashcards
+const learnedKey = 'learned-words';
+
+const loadLearned = () => {
+    try {
+        return JSON.parse(sessionStorage.getItem(learnedKey)) ?? [];
+    } catch {
+        return [];
+    }
+};
+
 // Also per tab: who is taking part, filled in by the researcher in Profile
 const participantKey = 'participant';
 const firstParticipant = { number: '01', session: '1' };
@@ -31,7 +42,7 @@ const StudyProvider = ({ children }) => {
     const [learning, setLearning] = useState('Spanish');
     const [outputMode, setOutputMode] = useState('text');   // 'text' or 'audio'
     const [firstInput, setFirstInput] = useState('touch');  // 'touch' or 'gesture'
-    const [learned, setLearned] = useState(['silla', 'planta', 'ventana']);
+    const [learned, setLearned] = useState(loadLearned);
 
     const [saved, setSaved] = useState(loadSaved);
     const [participant, setParticipant] = useState(loadParticipant);
@@ -47,6 +58,12 @@ const StudyProvider = ({ children }) => {
             sessionStorage.setItem(savedKey, JSON.stringify(saved));
         } catch { /* no storage, for example in private mode: the words last until a reload */ }
     }, [saved]);
+
+    useEffect(() => {
+        try {
+            sessionStorage.setItem(learnedKey, JSON.stringify(learned));
+        } catch { /* no storage: lasts until a reload */ }
+    }, [learned]);
 
     // Save a word, or remove it when it was already saved. The newest word comes first.
     const toggleSaved = useCallback((entry) => setSaved((items) => {
